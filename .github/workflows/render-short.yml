@@ -41,7 +41,7 @@ permissions:
 
 jobs:
   preflight:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       total_frames: ${{ steps.meta.outputs.total_frames }}
       expected_frames: ${{ steps.meta.outputs.expected_frames }}
@@ -143,13 +143,13 @@ jobs:
         id: pw-cache
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-1.50
+          key: playwright-chromium-${{ runner.os }}-1.61.1
 
       - name: Install Playwright & Chromium for 1-frame preflight check
         run: |
           cd "${{ inputs.project }}"
           npm init -y >/dev/null 2>&1 || true
-          npm install --no-save playwright@1.50.1
+          npm install --no-save playwright@1.61.1
           if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
             npx playwright install chromium
           fi
@@ -180,7 +180,7 @@ jobs:
 
   render:
     needs: preflight
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       max-parallel: 20
       fail-fast: false
@@ -198,13 +198,13 @@ jobs:
         id: pw-cache
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-1.50
+          key: playwright-chromium-${{ runner.os }}-1.61.1
 
       - name: Install Playwright & Chromium
         run: |
           cd "${{ inputs.project }}"
           npm init -y >/dev/null 2>&1 || true
-          npm install --no-save playwright@1.50.1
+          npm install --no-save playwright@1.61.1
           if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
             npx playwright install chromium
           fi
@@ -231,7 +231,7 @@ jobs:
 
   combine:
     needs: [preflight, render]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
