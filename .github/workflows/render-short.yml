@@ -34,7 +34,7 @@ on:
       tts_model:
         description: "OpenRouter TTS model"
         required: false
-        default: "inworld/inworld-tts-2-flash-realtime:free"
+        default: "inworld/inworld-tts-2-flash"
 
 permissions:
   contents: read

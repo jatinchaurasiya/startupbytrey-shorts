@@ -1,9 +1,9 @@
-"""Synthesized upbeat startup music bed + SFX stems for 'The Cereal Boxes That Saved Airbnb' (10 s test)."""
+"""Synthesized upbeat startup music bed + SFX stems for 'The Cereal Boxes That Saved Airbnb' (13.94 s, 418 f)."""
 import wave
 import numpy as np
 
 SR = 48000
-DUR = 300 / 30.0  # 10.0 s
+DUR = 418 / 30.0  # matches voice.mp3 (13.94 s)
 N = int(DUR * SR)
 rng = np.random.default_rng(42)
 
@@ -45,7 +45,7 @@ midi = lambda m: 440.0 * 2.0 ** ((m - 69) / 12.0)
 
 # ---------------- music ----------------
 music = np.zeros(N, dtype=np.float32)
-BPM = 116
+BPM = 114
 beat = 60.0 / BPM
 prog = [
     (48, [60, 64, 67]),  # C
@@ -75,7 +75,7 @@ def hat():
     return hp_fast(rng.standard_normal(n).astype(np.float32) * np.exp(-t * 55), 5500) * 0.25
 
 
-MUSIC_STOP = 7.65  # dead-stop before payoff twist!
+MUSIC_STOP = 10.85  # dead-stop right before "and raised thirty thousand dollars to save Airbnb."
 bar = 0
 tt = 0.0
 while tt < MUSIC_STOP:
@@ -97,11 +97,16 @@ i1 = int(MUSIC_STOP * SR)
 music[i0:i1] *= np.linspace(1, 0, i1 - i0)
 music[i1:] = 0.0
 
-# Bright uplifting payoff chord at f=244 (~8.13 s)
-chord_t = np.arange(int(1.85 * SR)) / SR
+# Subtle tension drone under the reveal + bright payoff chord at 11.45s
+dn = N - i1
+td = np.arange(dn) / SR
+drone = (np.sin(2 * np.pi * 65.4 * td) + 0.4 * np.sin(2 * np.pi * 98.0 * td)) * np.minimum(1, td / 0.3)
+place(music, lp_fast(drone.astype(np.float32), 450), MUSIC_STOP, 0.14)
+
+chord_t = np.arange(int(2.45 * SR)) / SR
 pay_chord = sum(np.sin(2 * np.pi * midi(m) * chord_t) for m in [60, 64, 67, 72]) / 4.0
-pay_chord *= np.minimum(1, chord_t / 0.04) * np.exp(-chord_t * 1.4)
-place(music, pay_chord.astype(np.float32), 8.13, 0.45)
+pay_chord *= np.minimum(1, chord_t / 0.05) * np.exp(-chord_t * 1.1)
+place(music, pay_chord.astype(np.float32), 11.45, 0.45)
 
 # ---------------- sfx ----------------
 sfx = np.zeros(N, dtype=np.float32)
@@ -130,29 +135,30 @@ def kaching():
 
 
 def sting():
-    n = int(0.8 * SR)
+    n = int(0.85 * SR)
     t = np.arange(n) / SR
     return (np.sin(2 * np.pi * 55 * t) * np.exp(-t * 3.5) * 0.7 + lp_fast(rng.standard_normal(n).astype(np.float32), 650) * np.exp(-t * 9) * 0.5).astype(np.float32)
 
 
-def keys(t0, count=6):
+def keys(t0, count=8):
     for k in range(count):
         n = int(0.03 * SR)
         t = np.arange(n) / SR
         click = hp_fast(rng.standard_normal(n).astype(np.float32) * np.exp(-t * 140), 1800) * 0.25
-        place(sfx, click, t0 + k * 0.16, 0.7)
+        place(sfx, click, t0 + k * 0.18, 0.7)
 
 
-keys(0.2, 7)                  # late-night typing
-place(sfx, whoosh(0.4), 1.92, 0.6)   # cut to bright loft
-place(sfx, ping(1760, 0.6), 2.55, 0.7)  # lightbulb idea!
-place(sfx, whoosh(0.35), 3.92, 0.55) # push to cereal box macro
-place(sfx, thunk(0.3), 4.86, 0.95)   # SOLD OUT stamp slam (f=146)
-place(sfx, kaching(), 5.05, 0.65)    # $40 sale chime
-place(sfx, whoosh(0.35), 5.95, 0.5)  # cut to VC boardroom
-place(sfx, sting(), 7.66, 0.85)      # twist silence hit
-place(sfx, whoosh(0.55), 7.98, 0.65) # crane up to rooftop payoff
-place(sfx, kaching(), 8.35, 0.75)    # $30K bar chart rockets up
+F = lambda f: f / 30.0
+keys(0.35, 9)                         # late-night typing under hook
+place(sfx, whoosh(0.4), F(166), 0.55) # cut to VC boardroom ("Investors laughed and passed.")
+place(sfx, whoosh(0.4), F(226), 0.55) # cut to bright morning loft
+place(sfx, ping(1760, 0.6), F(242), 0.7)  # lightbulb idea!
+place(sfx, whoosh(0.35), F(288), 0.50)# push to cereal box macro
+place(sfx, thunk(0.3), F(300), 0.95)  # SOLD OUT stamp slam (right on "sold out")
+place(sfx, kaching(), F(306), 0.65)   # $40 sale chime
+place(sfx, sting(), 10.88, 0.85)      # twist silence hit
+place(sfx, whoosh(0.55), F(330), 0.65)# crane up to golden rooftop payoff
+place(sfx, kaching(), F(348), 0.75)   # $30K bar chart rockets up
 
 save_wav("music.wav", music)
 save_wav("sfx.wav", sfx)

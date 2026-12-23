@@ -16,7 +16,7 @@ import urllib.error
 import urllib.request
 
 API_URL = "https://openrouter.ai/api/v1/audio/speech"
-DEFAULT_MODEL = "inworld/inworld-tts-2-flash-realtime:free"
+DEFAULT_MODEL = "inworld/inworld-tts-2-flash"
 DEFAULT_VOICE = "Tyler"
 
 
