@@ -168,10 +168,10 @@ Write story-specific stems only (`music.wav`, `sfx.wav`) — never mix inline wi
 ### 4.8 Render + Finish (GitHub Actions Parallel Pipeline)
 **Default production path — GitHub Actions (`.github/workflows/render-short.yml`):**
 - Keep `shorts/<slug>/` committed with `web/`, `audio.py`, `mix.py`, `render.mjs`, `sheet.py`, `finish.sh`, and `voice.mp3` (never commit `frames/`, `*.zip`, or temp wavs — covered by `.gitignore`).
-- Dispatch the workflow (`workflow_dispatch` via GitHub UI or `gh workflow run render-short.yml -f project=shorts/<slug> -f title="<Title>" -f shards=4 -f step=1`):
-  - **`plan`**: computes frame shards, runs `audio.py`, mixes via `mix.py` (−6.0 dB gated RMS).
-  - **`render`**: fans out across `N` parallel Ubuntu runners using cached Playwright Chromium + SwiftShader WebGL.
-  - **`combine`**: merges all frame shards + audio, runs loudnorm (−14 LUFS) + H.264 CRF 17 + AAC 192k + freeze/black QA + `out/qa_sheet.jpg`, uploads the final `1080×1920` MP4 artifact.
+- Dispatch the workflow (`workflow_dispatch` via GitHub UI or `gh workflow run render-short.yml -f project=shorts/<slug> -f title="<Title>" -f shards=20 -f step=1`):
+  - **`preflight`**: validates JS/Python syntax, generates `voice.mp3` via OpenRouter TTS (`inworld/inworld-tts-2-flash-realtime:free`) if secret `OPENROUTER_API_KEY` is set, runs `audio.py` + `mix.py` (−6.0 dB gated RMS), and **renders frame 0** to catch errors early before spinning up 20 machines.
+  - **`render` (`max-parallel: 20`)**: fans out across up to 20 Ubuntu runners using cached Playwright Chromium + SwiftShader WebGL, checks each slice's exact frame count, and uploads `seg-<n>`.
+  - **`combine`**: downloads all slices + audio, verifies zero missing/empty frames across `0..N-1`, runs loudnorm (−14 LUFS) + H.264 CRF 17 + AAC 192k + freeze/black QA + `out/qa_sheet.jpg`, uploads the final `1080×1920` MP4 artifact.
 - **Local fallback (optional / quick look-check stills)**: `node render.mjs stills/a "5,40,..."` → `python3 sheet.py stills/a stills/sheet_a.jpg`. For full local rendering: `node render.mjs frames "0-<N-1>"` (`RESUME=1` supported) → `bash finish.sh "Title"`.
 - Inspect `out/qa_sheet.jpg` for frozen spans (≥0.4 s) or black frames and fix before delivery.
 - Deliver the final `1080×1920`, `30 fps` MP4 with a concise shot-by-shot summary.
