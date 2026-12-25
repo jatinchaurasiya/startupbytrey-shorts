@@ -1,0 +1,264 @@
+{
+ "duration": 60.768,
+ "frames30": 1823,
+ "source": "silence-align (cost 1.96)",
+ "segments": [
+  [
+   0.0,
+   2.4294
+  ],
+  [
+   3.0319,
+   3.92242
+  ],
+  [
+   4.41648,
+   5.61706
+  ],
+  [
+   6.2989,
+   8.59396
+  ],
+  [
+   8.96956,
+   9.79596
+  ],
+  [
+   10.0245,
+   11.5897
+  ],
+  [
+   11.7788,
+   13.9407
+  ],
+  [
+   14.6415,
+   16.5045
+  ],
+  [
+   16.8939,
+   18.658
+  ],
+  [
+   18.8355,
+   21.1041
+  ],
+  [
+   21.3408,
+   22.1608
+  ],
+  [
+   22.5895,
+   24.2146
+  ],
+  [
+   24.3603,
+   25.6514
+  ],
+  [
+   26.0266,
+   26.8448
+  ],
+  [
+   27.2895,
+   27.3765
+  ],
+  [
+   27.4981,
+   28.4352
+  ],
+  [
+   28.5587,
+   30.7092
+  ],
+  [
+   31.0903,
+   33.8478
+  ],
+  [
+   34.2739,
+   35.4059
+  ],
+  [
+   35.7297,
+   36.5059
+  ],
+  [
+   36.9217,
+   38.5253
+  ],
+  [
+   38.9162,
+   41.1294
+  ],
+  [
+   41.3788,
+   43.0326
+  ],
+  [
+   43.5259,
+   45.2778
+  ],
+  [
+   45.8933,
+   48.9686
+  ],
+  [
+   49.4224,
+   49.587
+  ],
+  [
+   49.7079,
+   51.3415
+  ],
+  [
+   51.4624,
+   54.6576
+  ],
+  [
+   55.1933,
+   56.4858
+  ],
+  [
+   57.0307,
+   60.3708
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Side projects that outlived the entire company.",
+   "s": 0.0,
+   "e": 2.429
+  },
+  {
+   "text": "One failed game.",
+   "s": 3.032,
+   "e": 3.922
+  },
+  {
+   "text": "One hacked-up team chat.",
+   "s": 4.416,
+   "e": 5.617
+  },
+  {
+   "text": "And one five-million-dollar second chance.",
+   "s": 6.299,
+   "e": 8.594
+  },
+  {
+   "text": "In 2012,",
+   "s": 8.97,
+   "e": 9.796
+  },
+  {
+   "text": "Tiny Speck shut down Glitch,",
+   "s": 10.024,
+   "e": 11.59
+  },
+  {
+   "text": "its beloved but confusing online game.",
+   "s": 11.779,
+   "e": 13.941
+  },
+  {
+   "text": "Most visitors left before they understood it.",
+   "s": 14.642,
+   "e": 16.505
+  },
+  {
+   "text": "The company still had investors,",
+   "s": 16.894,
+   "e": 18.658
+  },
+  {
+   "text": "engineers, and about five million dollars left,",
+   "s": 18.835,
+   "e": 21.104
+  },
+  {
+   "text": "but no product.",
+   "s": 21.341,
+   "e": 22.161
+  },
+  {
+   "text": "Their investors had backed a game,",
+   "s": 22.59,
+   "e": 24.215
+  },
+  {
+   "text": "not office chat software.",
+   "s": 24.36,
+   "e": 25.651
+  },
+  {
+   "text": "Except one thing.",
+   "s": 26.027,
+   "e": 26.845
+  },
+  {
+   "text": "While building the game,",
+   "s": 27.29,
+   "e": 28.435
+  },
+  {
+   "text": "the team had hacked together its own internal chat,",
+   "s": 28.559,
+   "e": 30.709
+  },
+  {
+   "text": "used across Vancouver, San Francisco and New York.",
+   "s": 31.09,
+   "e": 33.848
+  },
+  {
+   "text": "Searchable messages.",
+   "s": 34.274,
+   "e": 35.406
+  },
+  {
+   "text": "Shared files.",
+   "s": 35.73,
+   "e": 36.506
+  },
+  {
+   "text": "Every conversation saved forever.",
+   "s": 36.922,
+   "e": 38.525
+  },
+  {
+   "text": "They lived inside that tool all day,",
+   "s": 38.916,
+   "e": 41.129
+  },
+  {
+   "text": "so they asked a dangerous question.",
+   "s": 41.379,
+   "e": 43.033
+  },
+  {
+   "text": "What if this is the real product?",
+   "s": 43.526,
+   "e": 45.278
+  },
+  {
+   "text": "In August 2013, they released it to the public as Slack.",
+   "s": 45.893,
+   "e": 48.969
+  },
+  {
+   "text": "Companies signed up so fast that it made about one million dollars in subscriptions in just three days.",
+   "s": 49.422,
+   "e": 54.658
+  },
+  {
+   "text": "Glitch died in 2012.",
+   "s": 55.193,
+   "e": 56.486
+  },
+  {
+   "text": "Its throwaway chat tool became the company the world actually wanted.",
+   "s": 57.031,
+   "e": 60.371
+  }
+ ]
+}

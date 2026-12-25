@@ -1,0 +1,11 @@
+Side projects that outlived the entire company.
+
+In 2011, a tiny game studio called Tiny Speck launched a strange online game named Glitch. It won fans, but most new players quit within minutes, because the game was confusing to learn. So in 2012, the founders shut it down.
+
+But the team was spread across Vancouver, San Francisco and New York, so to work together, they had built their own internal chat tool on top of an old system called I R C. They added search, file sharing, and a permanent archive. Soon they used it for everything, and almost stopped using email altogether.
+
+When the game died, the company still had money in the bank, but no product left to sell. So instead of quitting, they released the internal tool itself. They called it Slack.
+
+Businesses started using it without waiting for permission, and within days, it brought in about one million dollars in subscriptions.
+
+You see, Glitch was meant to be the company. Its side project outlived it, and became worth far more.

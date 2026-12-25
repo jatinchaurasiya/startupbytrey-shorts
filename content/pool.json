@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "slug": "blockbuster-netflix-50m",
+    "title": "Companies That Laughed At Their Future Killer",
+    "pillar": "Mistake / Regret",
+    "hook": "Companies that laughed at their future killer.",
+    "story": "In early 2000, Netflix founders Reed Hastings and Marc Randolph offered to sell Netflix to Blockbuster for $50 million. Blockbuster, then a roughly $6 billion giant with about 9,000 stores, declined. Blockbuster declared bankruptcy in 2010; Netflix grew to dominate streaming.",
+    "twist": "Giants judge the future by today's business, not tomorrow's.",
+    "animation_beats": ["Boardroom pitch with giant chart", "$50 MILLION contract close-up, REJECTED stamp", "Blockbuster stores closing, Netflix rising"],
+    "fact_status": "Founder-reported (Hastings/Randolph books). Former CEO Antioco confirms the $50M offer was made but disputes how serious talks were."
+  },
+  {
+    "id": 2,
+    "slug": "whatsapp-food-stamps",
+    "title": "Founders Who Started On Food Stamps",
+    "pillar": "Origin / Underdog Success",
+    "hook": "Founders who started on food stamps.",
+    "story": "Jan Koum immigrated from Ukraine at 16 and his family lived on food stamps in Mountain View, California. In 2014 Facebook acquired his WhatsApp for about $19 billion in cash and stock, reportedly signing the deal outside the benefits office where he once queued.",
+    "twist": "The door he once queued at became the door he signed a $19 billion deal at.",
+    "animation_beats": ["Benefits-office queue, young founder on phone", "Tiny messaging app growing", "$19 BILLION headline, door signing payoff"],
+    "fact_status": "Documented (Reuters/Facebook deal $16B + $3B restricted stock; benefits-office signing reported by Wired/BBC/NYT)."
+  },
+  {
+    "id": 3,
+    "slug": "kodak-digital-camera-1975",
+    "title": "Companies That Killed Their Own Best Product",
+    "pillar": "Mistake",
+    "hook": "Companies that killed their own best product.",
+    "story": "In 1975 Kodak engineer Steve Sasson built the first handheld digital camera. Kodak patented it in 1978 but did not commercialize it then, in part because executives feared it would eat film sales and it was not yet practical for consumers. Kodak later entered bankruptcy in 2012.",
+    "twist": "Kodak did not miss the future. It invented it, then protected the past.",
+    "animation_beats": ["Boxy prototype camera taking a photo", "Executives asking 'why?'", "Film rolls stacking, then digital explosion"],
+    "fact_status": "Documented with nuance: 'hid it' claim is a mixture (Snopes); camera was too early/impractical in 1975. Kodak did develop digital later."
+  },
+  {
+    "id": 4,
+    "slug": "dropbox-fake-demo-video",
+    "title": "Founders Who Sold A Video, Not A Product",
+    "pillar": "Brand Building",
+    "hook": "Founders who sold a video instead of a product.",
+    "story": "Dropbox founder Drew Houston could not safely give the buggy private prototype to the public, so he posted a three-minute demo video with in-jokes for early adopters. The beta waiting list jumped from 5,000 to 75,000 people overnight.",
+    "twist": "The video was the product test. People signed up for a feeling, not a file.",
+    "animation_beats": ["Apartment screen-recording setup", "In-joke close-ups on screen", "Waitlist counter exploding 5,000 to 75,000"],
+    "fact_status": "Founder-reported, documented in TechCrunch and Lean Startup talks (2007-08)."
+  },
+  {
+    "id": 5,
+    "slug": "slack-internal-tool",
+    "title": "Side Projects That Outlived The Whole Company",
+    "pillar": "Pivot / Success",
+    "hook": "Side projects that outlived the entire company.",
+    "story": "Slack began as an internal communication tool built by the team behind the online game Glitch. When Glitch shut down in 2012, the team released that internal tool publicly in August 2013, and it earned about $1 million in subscriptions in its first three days of paid testing according to contemporary reporting.",
+    "twist": "The game died. The team chat inside it became the company.",
+    "animation_beats": ["Game servers powering down", "Internal chat windows multiplying", "Channels flooding in"],
+    "fact_status": "Documented (Britannica/TechCrunch/Forbes founder interviews); shut down 2012, preview release Aug 2013."
+  },
+  {
+    "id": 6,
+    "slug": "berners-lee-gave-away-web",
+    "title": "Inventors Who Gave Away A Fortune For Free",
+    "pillar": "Origin / Gave It Away",
+    "hook": "Inventors who gave away a fortune for free.",
+    "story": "On 30 April 1993, CERN released Tim Berners-Lee's World Wide Web software into the public domain, relinquishing all intellectual property rights, with no patent and no royalties. The free web became the foundation of a multi-trillion-dollar economy.",
+    "twist": "He gave away the most valuable thing of the century, and that is why it conquered the century.",
+    "animation_beats": ["CERN memo close-up relinquishing rights", "First website on CRT screen", "Globe lighting up with connected nodes"],
+    "fact_status": "Documented directly by CERN (30 April 1993 public-domain release)."
+  },
+  {
+    "id": 7,
+    "slug": "spanx-5000-savings",
+    "title": "Founders Who Built Billions With Five Thousand Dollars",
+    "pillar": "Origin / Brand Building",
+    "hook": "Founders who built billions with five thousand dollars.",
+    "story": "After seven years selling fax machines door-to-door, Sara Blakely cut the feet off pantyhose to wear under white pants, wrote much of her own patent, and launched Spanx in 2000 with her $5,000 savings and no outside investors. She won retailer Neiman Marcus after a bathroom before-and-after demonstration.",
+    "twist": "She had no degree, no investors, and no permission. She had five thousand dollars and a demo.",
+    "animation_beats": ["Door-to-door fax selling", "Cut pantyhose prototype on white pants", "Bathroom demo, red packaging on store shelves"],
+    "fact_status": "Founder-reported, documented (Stanford/NPR/National Inventors Hall of Fame); self-funded at launch."
+  },
+  {
+    "id": 8,
+    "slug": "mcdonalds-hot-coffee-liebeck",
+    "title": "Businesses Sued For The Most Insane Reasons",
+    "pillar": "Mistake / Lawsuit",
+    "hook": "Businesses that got sued for the most insane reasons.",
+    "story": "In 1992 Stella Liebeck bought McDonald's coffee served at about 180 to 190 degrees Fahrenheit, spilled it, and suffered severe third-degree burns. In 1994 a jury awarded $160,000 in compensatory damages and $2.7 million in punitive damages, about two days of McDonald's coffee revenue at the time. The judge later reduced the total award to $640,000, and the case settled confidentially before appeal.",
+    "twist": "It sounded like a joke lawsuit until the jury heard how hot, and how many people had been burned before.",
+    "animation_beats": ["Coffee cup and temperature gauge close-up", "Courtroom verdict graphic", "Judge reducing the award stamp"],
+    "fact_status": "Documented court record (Cornell Legal Information Institute/NYT/NPR). Do not claim McDonald's paid $2.9M; settled confidentially after reduction."
+  },
+  {
+    "id": 9,
+    "slug": "craigslist-ugly-website",
+    "title": "Companies That Made Billions By Looking Cheap",
+    "pillar": "Brand Building",
+    "hook": "Companies that made billions by looking as cheap as possible.",
+    "story": "Craigslist kept a deliberately plain, blue-link design from around 2000, ran no banner ads, and stayed with a tiny team under founder Craig Newmark and CEO Jim Buckmaster. An industry group estimated 2018 revenue at about $1.03 billion, though Newmark has said such private-company estimates are inaccurate.",
+    "twist": "Every rival redesigned to look expensive. Craigslist stayed ugly, fast, and profitable.",
+    "animation_beats": ["Plain blue-link page vs flashy rival sites", "Revenue counter climbing", "Founders refusing a redesign meeting"],
+    "fact_status": "Private company; ~$1B is an AIM Group estimate for 2018, disputed by Newmark. Script must say 'estimated'."
+  },
+  {
+    "id": 10,
+    "slug": "kutaragi-secret-nintendo-chip",
+    "title": "Employees Who Sneaked Into A Rival's Lab",
+    "pillar": "Origin / Secret Bet",
+    "hook": "Employees who snuck into a rival's lab.",
+    "story": "Sony engineer Ken Kutaragi watched his daughter play Nintendo and secretly designed the sound chip for Nintendo's Super Nintendo while working at Sony, which had no interest in video games. When Sony executives discovered it they were furious, but CEO Norio Ohga protected him. Kutaragi later led Sony's PlayStation, launched in 1994 and the first console to sell over 100 million units.",
+    "twist": "Sony almost fired the man who secretly worked for Nintendo. Then it gave him a console, and he changed gaming forever.",
+    "animation_beats": ["Daughter playing a games console", "Secret chip design at night, SPC700 board close-up", "Angry boardroom, then PlayStation launch crowd"],
+    "fact_status": "Documented (Eurogamer/Polygon/Business Insider histories of PlayStation)."
+  }
+]

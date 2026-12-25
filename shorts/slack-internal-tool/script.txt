@@ -1,0 +1,13 @@
+Side projects that outlived the entire company.
+
+One failed game. One hacked-up team chat. And one five-million-dollar second chance.
+
+In 2012, Tiny Speck shut down Glitch, its beloved but confusing online game. Most visitors left before they understood it. The company still had investors, engineers, and about five million dollars left, but no product. Their investors had backed a game, not office chat software.
+
+Except one thing. While building the game, the team had hacked together its own internal chat, used across Vancouver, San Francisco and New York. Searchable messages. Shared files. Every conversation saved forever.
+
+They lived inside that tool all day, so they asked a dangerous question. What if this is the real product?
+
+In August 2013, they released it to the public as Slack. Companies signed up so fast that it made about one million dollars in subscriptions in just three days.
+
+Glitch died in 2012. Its throwaway chat tool became the company the world actually wanted.
