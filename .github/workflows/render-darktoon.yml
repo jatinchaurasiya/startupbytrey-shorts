@@ -87,7 +87,7 @@ jobs:
       - name: Preflight still (frame 0)
         working-directory: ${{ inputs.project }}
         run: |
-          npx remotion still src/index.ts "${{ inputs.film }}Film" out/preflight.jpg --frame=0 --scale=0.3334 --gl=angle --timeout=300000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome
+          npx remotion still src/index.ts "${{ inputs.film }}Film" out/preflight.jpg --frame=0 --scale=0.3334 --gl=swangle --timeout=300000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome
           test -s out/preflight.jpg && ls -lh out/preflight.jpg
 
       - name: Upload preflight still
@@ -124,7 +124,7 @@ jobs:
       - name: Render ${{ matrix.comp }} (frames ${{ matrix.from }}+${{ matrix.count }})
         working-directory: ${{ inputs.project }}
         run: |
-          npx remotion render src/index.ts "${{ matrix.comp }}" "out/part-${{ matrix.part }}.mp4" --scale=1 --concurrency=2 --gl=angle --timeout=1200000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome --overwrite
+          npx remotion render src/index.ts "${{ matrix.comp }}" "out/part-${{ matrix.part }}.mp4" --scale=1 --concurrency=2 --gl=swangle --timeout=1200000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome --overwrite
           FRAMES=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "out/part-${{ matrix.part }}.mp4")
           echo "part ${{ matrix.part }} rendered $FRAMES / ${{ matrix.count }} frames"
           if [ "$FRAMES" != "${{ matrix.count }}" ]; then
