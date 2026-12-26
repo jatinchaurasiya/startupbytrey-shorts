@@ -25,11 +25,11 @@ on:
         required: true
         default: "1823"
       parts:
-        description: "Parallel render parts"
+        description: "Parallel render parts (must match the Part compositions registered in Root.tsx; Slack = 24)"
         required: true
         type: choice
-        default: "4"
-        options: ["1", "2", "4"]
+        default: "24"
+        options: ["24", "20", "12", "4", "1"]
       voice:
         description: "Narration mp3 path relative to project (for the final mux)"
         required: true
@@ -102,7 +102,7 @@ jobs:
     needs: preflight
     runs-on: ubuntu-24.04
     strategy:
-      max-parallel: 4
+      max-parallel: 24
       fail-fast: false
       matrix:
         include: ${{ fromJson(needs.preflight.outputs.matrix) }}
@@ -112,10 +112,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Google Chrome
+      - name: Install Google Chrome + ffmpeg (ffprobe verifies frame counts after render)
         run: |
           curl -fsSL -o /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-          sudo apt-get update -qq && sudo apt-get install -y -qq /tmp/chrome.deb
+          sudo apt-get update -qq && sudo apt-get install -y -qq /tmp/chrome.deb ffmpeg
 
       - name: Install project
         working-directory: ${{ inputs.project }}
@@ -124,7 +124,7 @@ jobs:
       - name: Render ${{ matrix.comp }} (frames ${{ matrix.from }}+${{ matrix.count }})
         working-directory: ${{ inputs.project }}
         run: |
-          npx remotion render src/index.ts "${{ matrix.comp }}" "out/part-${{ matrix.part }}.mp4" --scale=1 --concurrency=2 --gl=swangle --timeout=1200000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome --overwrite
+          npx remotion render src/index.ts "${{ matrix.comp }}" "out/part-${{ matrix.part }}.mp4" --scale=1 --concurrency=4 --gl=swangle --timeout=1200000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome --overwrite
           FRAMES=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "out/part-${{ matrix.part }}.mp4")
           echo "part ${{ matrix.part }} rendered $FRAMES / ${{ matrix.count }} frames"
           if [ "$FRAMES" != "${{ matrix.count }}" ]; then

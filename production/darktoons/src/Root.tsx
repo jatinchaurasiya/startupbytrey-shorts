@@ -10,7 +10,7 @@ import { DARK_FRAMES, GulfDarkFilm, GulfPart2, GulfPart3, GulfPart4, PART2_FRAME
 import { GulfMapFilm, MAP_FRAMES } from "./gulf/MapFilm";
 import { GulfLook } from "./gulf/Look";
 import { SUB } from "./inkbeat/core/frame";
-import { SLACK_FRAMES, SLACK_PART, SlackFilm } from "./startup/SlackFilm";
+import { SLACK_FRAMES, SlackFilm } from "./startup/SlackFilm";
 
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
@@ -41,9 +41,10 @@ export const Root: React.FC = () => (
     <Composition id="DemoMoveSub" component={DemoMove} durationInFrames={MOVE_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />
     {/* Startup stories (vertical 9:16): full film with voice + 4 render parts for parallel CI (see production/README.md) */}
     <Composition id="SlackFilm" component={SlackFilm} durationInFrames={SLACK_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
-    <Composition id="SlackPart1" component={SlackFilm} durationInFrames={SLACK_PART} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: false }} />
-    <Composition id="SlackPart2" component={SlackFilm} durationInFrames={SLACK_PART} fps={30} width={1080} height={1920} defaultProps={{ from: SLACK_PART, audio: false }} />
-    <Composition id="SlackPart3" component={SlackFilm} durationInFrames={SLACK_PART} fps={30} width={1080} height={1920} defaultProps={{ from: SLACK_PART * 2, audio: false }} />
-    <Composition id="SlackPart4" component={SlackFilm} durationInFrames={SLACK_FRAMES - SLACK_PART * 3} fps={30} width={1080} height={1920} defaultProps={{ from: SLACK_PART * 3, audio: false }} />
+    {Array.from({ length: 24 }, (_, i) => {
+      const from = i * 76;
+      const count = Math.min(76, SLACK_FRAMES - from);
+      return <Composition key={i} id={`SlackPart${i + 1}`} component={SlackFilm} durationInFrames={count} fps={30} width={1080} height={1920} defaultProps={{ from, audio: false }} />;
+    })}
   </>
 );
