@@ -125,7 +125,7 @@ jobs:
         working-directory: ${{ inputs.project }}
         run: |
           npx remotion render src/index.ts "${{ matrix.comp }}" "out/part-${{ matrix.part }}.mp4" --scale=1 --concurrency=4 --gl=swangle --timeout=1200000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome --overwrite
-          FRAMES=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "out/part-${{ matrix.part }}.mp4")
+          FRAMES=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "out/part-${{ matrix.part }}.mp4" | tr -cd '0-9')
           echo "part ${{ matrix.part }} rendered $FRAMES / ${{ matrix.count }} frames"
           if [ "$FRAMES" != "${{ matrix.count }}" ]; then
             echo "ERROR: frame count mismatch for part ${{ matrix.part }}" >&2
