@@ -1,0 +1,215 @@
+name: Render Dark-Toon Startup Short
+
+# Renders a vertical (1080x1920) inkbeat/dark-toons startup film from production/darktoons.
+# The film composition is split into silent parts (<Film>Part1..N, registered in src/Root.tsx);
+# this workflow renders the parts in parallel, then concatenates them and muxes the voice
+# narration + synthesized music/SFX stems (audio/audio.py + audio/mix.py, music at -6 dB).
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Remotion project folder relative to repo root"
+        required: true
+        default: "production/darktoons"
+      title:
+        description: "Output MP4 title (spaces become hyphens)"
+        required: true
+        default: "Side-Projects-That-Outlived-The-Company"
+      film:
+        description: "Composition prefix (parts are <film>Part1..<film>PartN in Root.tsx)"
+        required: true
+        default: "Slack"
+      total_frames:
+        description: "Total frames of the full film at 30 fps"
+        required: true
+        default: "1823"
+      parts:
+        description: "Parallel render parts"
+        required: true
+        type: choice
+        default: "4"
+        options: ["1", "2", "4"]
+      voice:
+        description: "Narration mp3 path relative to project (for the final mux)"
+        required: true
+        default: "public/narration/slack.mp3"
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.meta.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Google Chrome (Remotion renders with it via chrome-for-testing mode)
+        run: |
+          curl -fsSL -o /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get update -qq && sudo apt-get install -y -qq /tmp/chrome.deb
+          google-chrome --version
+
+      - name: Install project + typecheck
+        working-directory: ${{ inputs.project }}
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc --noEmit
+
+      - name: Compute part matrix
+        id: meta
+        run: |
+          MATRIX=$(node -e "
+            const total = parseInt('${{ inputs.total_frames }}', 10);
+            const parts = parseInt('${{ inputs.parts }}', 10);
+            const film = '${{ inputs.film }}';
+            const per = Math.ceil(total / parts);
+            const out = [];
+            for (let i = 0; i < parts; i++) {
+              const from = i * per;
+              const count = Math.min(per, total - from);
+              if (count <= 0) continue;
+              out.push({ part: i + 1, comp: parts === 1 ? film : film + 'Part' + (i + 1), from, count });
+            }
+            console.log(JSON.stringify(out));
+          ")
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+          echo "$MATRIX"
+
+      - name: Preflight still (frame 0)
+        working-directory: ${{ inputs.project }}
+        run: |
+          npx remotion still src/index.ts "${{ inputs.film }}Film" out/preflight.jpg --frame=0 --scale=0.3334 --gl=angle --timeout=300000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome
+          test -s out/preflight.jpg && ls -lh out/preflight.jpg
+
+      - name: Upload preflight still
+        uses: actions/upload-artifact@v4
+        with:
+          name: preflight-still
+          path: ${{ inputs.project }}/out/preflight.jpg
+          if-no-files-found: error
+          retention-days: 7
+
+  render:
+    needs: preflight
+    runs-on: ubuntu-24.04
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.preflight.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Google Chrome
+        run: |
+          curl -fsSL -o /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get update -qq && sudo apt-get install -y -qq /tmp/chrome.deb
+
+      - name: Install project
+        working-directory: ${{ inputs.project }}
+        run: npm ci --no-audit --no-fund
+
+      - name: Render ${{ matrix.comp }} (frames ${{ matrix.from }}+${{ matrix.count }})
+        working-directory: ${{ inputs.project }}
+        run: |
+          npx remotion render src/index.ts "${{ matrix.comp }}" "out/part-${{ matrix.part }}.mp4" --scale=1 --concurrency=2 --gl=angle --timeout=1200000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome --overwrite
+          FRAMES=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "out/part-${{ matrix.part }}.mp4")
+          echo "part ${{ matrix.part }} rendered $FRAMES / ${{ matrix.count }} frames"
+          if [ "$FRAMES" != "${{ matrix.count }}" ]; then
+            echo "ERROR: frame count mismatch for part ${{ matrix.part }}" >&2
+            exit 1
+          fi
+
+      - name: Upload part ${{ matrix.part }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: ${{ inputs.project }}/out/part-${{ matrix.part }}.mp4
+          if-no-files-found: error
+          retention-days: 3
+
+  combine:
+    needs: [preflight, render]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg + python deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet numpy pillow
+
+      - name: Download parts
+        uses: actions/download-artifact@v4
+        with:
+          path: _parts
+
+      - name: Concat parts, mix stems, mux voice, QA
+        id: encode
+        run: |
+          P="${{ inputs.project }}"
+          TITLE="${{ inputs.title }}"
+          SAFE_TITLE="${TITLE// /-}"
+          mkdir -p "$P/out"
+          ls -R _parts
+          # concat in part order (same codec/resolution/fps -> stream copy)
+          rm -f "$P/concat.txt"
+          for i in $(seq 1 ${{ inputs.parts }}); do
+            SRC=$(find _parts -name "part-$i.mp4" | head -1)
+            cp "$SRC" "$P/out/part-$i.mp4"
+            echo "file '$PWD/$P/out/part-$i.mp4'" >> "$P/concat.txt"
+          done
+          ffmpeg -v error -y -f concat -safe 0 -i "$P/concat.txt" -c:v copy "$P/out/video_silent.mp4"
+          # music + SFX stems for this film, mixed under the voice at exactly -6.0 dB (50% gated RMS)
+          cd "$P"
+          python3 audio/audio.py
+          python3 audio/mix.py "${{ inputs.voice }}" music.wav sfx.wav mix_raw.wav
+          ffmpeg -v error -y -i mix_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=7" -ar 48000 -ac 2 mix.wav
+          ffmpeg -v error -y -i out/video_silent.mp4 -i mix.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy \
+            -c:a aac -b:a 192k -shortest -movflags +faststart \
+            "out/${SAFE_TITLE}.mp4"
+          echo "mp4=$P/out/${SAFE_TITLE}.mp4" >> "$GITHUB_OUTPUT"
+          INFO=$(ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,nb_frames -of compact "out/${SAFE_TITLE}.mp4")
+          echo "$INFO"
+          QA=$(ffmpeg -i "out/${SAFE_TITLE}.mp4" -vf "freezedetect=n=0.0005:d=0.4,blackdetect=d=0.05" -an -f null - 2>&1 | grep -E "freeze_start|black_start" || echo "none")
+          LUFS=$(ffmpeg -i "out/${SAFE_TITLE}.mp4" -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 || echo "n/a")
+          ffmpeg -v error -y -i "out/${SAFE_TITLE}.mp4" -vf "fps=1,scale=180:-1,tile=5x4" -frames:v 1 out/qa_sheet.jpg || true
+          {
+            echo "## Rendered Dark-Toon Short: \`${SAFE_TITLE}.mp4\`"
+            echo "- **Project**: \`$P\` · **Film**: \`${{ inputs.film }}\`"
+            echo "- **Stream info**: \`$INFO\`"
+            echo "- **Loudness**: \`$LUFS\`"
+            echo "- **Freeze/Black QA**: \`$QA\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-video-${{ inputs.title }}
+          path: ${{ steps.encode.outputs.mp4 }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload QA contact sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-sheet-${{ inputs.title }}
+          path: ${{ inputs.project }}/out/qa_sheet.jpg
+          if-no-files-found: warn
+          retention-days: 14

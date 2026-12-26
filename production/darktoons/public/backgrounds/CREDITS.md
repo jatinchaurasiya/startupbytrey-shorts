@@ -1,0 +1,11 @@
+# Background photo credits
+
+Real photos via Wikimedia Commons. Keep this file with published videos.
+- **night-city.jpg** — Quebec City and the Château Frontenac at night, seen from Lévis across the Saint Lawrence.
+  Author: Wilfredo Rodríguez (Wilfredor) · Licence: CC BY-SA 4.0 · Source: https://commons.wikimedia.org/wiki/File:Qu%C3%A9bec_city_at_night,_view_from_L%C3%A9vis_city.jpg
+- **loft-office.jpg** — The newsroom of ARD-aktuell / tagesschau from above (WLB 2023)
+  Author: Wikiuka · Licence: CC BY-SA 4.0 · Source: https://commons.wikimedia.org/wiki/File:Newsroom_ARD_aktuell_tagesschau_WLB_2023_von_oben02.jpg
+- **skyline-dusk.jpg** — Picture of the Toronto skyline at sunset taken from the Snake Islands of the Toronto Islan
+  Author: Jchmrt · Licence: CC BY-SA 4.0 · Source: https://commons.wikimedia.org/wiki/File:Sunset_Toronto_Skyline_Panorama_Crop_from_Snake_Island.jpg
+- **boardroom.jpg** — 150 W 28th Street, New York, United States
+  Author: Breather breather · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:Minimalist_meeting_room_(Unsplash).jpg
