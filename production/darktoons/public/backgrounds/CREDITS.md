@@ -47,3 +47,11 @@ Real photos via Wikimedia Commons. Keep this file with published videos.
   Author: Carol M. Highsmith · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Dallas_night_skyline.jpg
 - **blockbuster-front.jpg** — Storefront of the last Blockbuster, in Bend, OR
   Author: UpdateNerd · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:The_Last_Blockbuster_storefront.jpg
+- **atlanta-skyline.jpg** — Atlanta skyline from Jackson Street Bridge 2020. (Note that location is the vantage point 
+  Author: Marc Merlin · Licence: CC BY-SA 4.0 · Source: https://commons.wikimedia.org/wiki/File:Atlanta_skyline_from_Jackson_Street_Bridge_2020.jpg
+- **fax-machine.jpg** — Samsung SF-3100 fax machine with inkjet printing on normal paper, 1999. The device has an 
+  Author: Pittigrilli · Licence: CC BY-SA 4.0 · Source: https://commons.wikimedia.org/wiki/File:Samsung_SF-3100_Inkjet_Fax_Machine.jpg
+- **neiman-interior.jpg** — Interior of the historic Neiman Marcus flagship store in downtown Dallas, Texas.
+  Author: Dfwcre8tive · Licence: CC BY 3.0 · Source: https://commons.wikimedia.org/wiki/File:Neiman_Marcus_Flagship_Interior.jpg
+- **neiman-store.jpg** — Interior of flagship Neiman Marcus department store in Dallas, Texas during Christmas.
+  Author: Dfwcre8tive · Licence: CC BY 3.0 · Source: https://commons.wikimedia.org/wiki/File:Neimanmarcusinterior01.jpg

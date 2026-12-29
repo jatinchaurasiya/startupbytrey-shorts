@@ -1,0 +1,162 @@
+{
+ "duration": 40.584,
+ "frames30": 1218,
+ "source": "silence-align (cost 1.40)",
+ "segments": [
+  [
+   0.0,
+   3.81477
+  ],
+  [
+   4.02967,
+   7.28685
+  ],
+  [
+   7.44006,
+   10.529
+  ],
+  [
+   10.7406,
+   13.9089
+  ],
+  [
+   14.1085,
+   15.9983
+  ],
+  [
+   16.1971,
+   17.4407
+  ],
+  [
+   17.6327,
+   18.4773
+  ],
+  [
+   18.7261,
+   19.6872
+  ],
+  [
+   19.914,
+   20.9622
+  ],
+  [
+   21.1765,
+   25.1897
+  ],
+  [
+   25.4007,
+   26.7771
+  ],
+  [
+   27.0161,
+   30.1119
+  ],
+  [
+   30.3188,
+   31.0916
+  ],
+  [
+   31.2915,
+   35.7623
+  ],
+  [
+   35.8823,
+   36.6425
+  ],
+  [
+   36.8689,
+   37.6206
+  ],
+  [
+   37.7775,
+   40.3922
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "She cut up a pair of pantyhose, and built a one point two billion dollar brand.",
+   "s": 0.0,
+   "e": 3.815
+  },
+  {
+   "text": "For seven years, Sara Blakely sold fax machines door to door.",
+   "s": 4.03,
+   "e": 7.287
+  },
+  {
+   "text": "Doors slammed in her face. So she saved five thousand dollars.",
+   "s": 7.44,
+   "e": 10.529
+  },
+  {
+   "text": "In the year 2000, she needed something smooth under white pants.",
+   "s": 10.741,
+   "e": 13.909
+  },
+  {
+   "text": "Nothing existed. So she grabbed scissors,",
+   "s": 14.108,
+   "e": 15.998
+  },
+  {
+   "text": "cut the feet off her pantyhose,",
+   "s": 16.197,
+   "e": 17.441
+  },
+  {
+   "text": "and spotted the gap.",
+   "s": 17.633,
+   "e": 18.477
+  },
+  {
+   "text": "Zero investors.",
+   "s": 18.726,
+   "e": 19.687
+  },
+  {
+   "text": "Zero fashion degree.",
+   "s": 19.914,
+   "e": 20.962
+  },
+  {
+   "text": "She bought a book, wrote much of her own patent, and launched Spanx from her apartment.",
+   "s": 21.177,
+   "e": 25.19
+  },
+  {
+   "text": "How did she land Neiman Marcus?",
+   "s": 25.401,
+   "e": 26.777
+  },
+  {
+   "text": "She pulled the buyer into a store restroom for a live before-and-after demo.",
+   "s": 27.016,
+   "e": 30.112
+  },
+  {
+   "text": "Instant yes.",
+   "s": 30.319,
+   "e": 31.092
+  },
+  {
+   "text": "Twenty-one years later, Blackstone bought a majority stake valuing Spanx at one point two billion dollars.",
+   "s": 31.291,
+   "e": 35.762
+  },
+  {
+   "text": "No investors.",
+   "s": 35.882,
+   "e": 36.642
+  },
+  {
+   "text": "No permission.",
+   "s": 36.869,
+   "e": 37.621
+  },
+  {
+   "text": "Just five thousand dollars and a demo.",
+   "s": 37.778,
+   "e": 40.392
+  }
+ ]
+}
