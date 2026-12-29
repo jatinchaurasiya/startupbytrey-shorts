@@ -1,14 +1,14 @@
-"""Synthesized music bed + SFX stems for 'Companies That Made Billions By Looking Cheap' (Craigslist, pick #9).
+"""High-energy 128 BPM music bed + tight rapid-cut SFX stems for Craigslist v2 (42.672 s, 1280 f @ 30 fps).
 
-Locked strictly to production/darktoons/work/craigslist/phrases.json (53.376 s = 1601 f @ 30 fps).
-Mixed under narration via audio/mix.py (-6.0 dB gated RMS for music, SFX peak <= 0.7x voice peak).
+Locked strictly to production/darktoons/work/craigslist_v2/phrases.json.
+Mixed under craigslist_v2.mp3 via audio/mix.py (-6.0 dB gated RMS music, SFX peak <= 0.7x voice peak).
 """
 import argparse
 import wave
 import numpy as np
 
 SR = 48000
-DEFAULT_FRAMES = 1601
+DEFAULT_FRAMES = 1280
 
 
 def lp_fast(x, cutoff):
@@ -49,7 +49,7 @@ def main():
 
     dur = args.frames / 30.0
     N = int(dur * SR)
-    rng = np.random.default_rng(9)
+    rng = np.random.default_rng(1995)
 
     def place(buf, sig, t0, gain=1.0):
         i = int(t0 * SR)
@@ -57,36 +57,41 @@ def main():
         if i < N and j > i:
             buf[i:j] += sig[: j - i] * gain
 
+    # ---------------- High-energy 128 BPM groove ----------------
     music = np.zeros(N, dtype=np.float32)
-    BPM = 118
+    BPM = 128
     beat = 60.0 / BPM
-    # Bright witty groove: F - Dm - Bb - C
     prog = [
-        (53, [65, 69, 72]),
-        (50, [62, 65, 69]),
-        (46, [58, 62, 65]),
-        (48, [60, 64, 67]),
+        (53, [65, 69, 72]),  # F
+        (50, [62, 65, 69]),  # Dm
+        (46, [58, 62, 65]),  # Bb
+        (48, [60, 64, 67]),  # C
     ]
 
-    def pluck(f, d=0.25):
+    def pluck(f, d=0.20):
         n = int(d * SR)
         t = np.arange(n) / SR
-        s = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 16)
-        return (s * np.minimum(1, t / 0.004) * np.exp(-t * 11)).astype(np.float32)
+        s = np.sin(2 * np.pi * f * t) + 0.42 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 16)
+        return (s * np.minimum(1, t / 0.003) * np.exp(-t * 12)).astype(np.float32)
 
     def kick():
-        n = int(0.22 * SR)
+        n = int(0.18 * SR)
         t = np.arange(n) / SR
-        f = 54 + 98 * np.exp(-t * 34)
-        return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 12)).astype(np.float32)
+        f = 58 + 115 * np.exp(-t * 36)
+        return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 13)).astype(np.float32)
 
     def hat():
-        n = int(0.055 * SR)
+        n = int(0.048 * SR)
         t = np.arange(n) / SR
-        return hp_fast(rng.standard_normal(n).astype(np.float32) * np.exp(-t * 58), 5800) * 0.24
+        return hp_fast(rng.standard_normal(n).astype(np.float32) * np.exp(-t * 62), 6200) * 0.30
 
-    # Dead-stop before "So did staying ugly kill it?" (f1123)
-    MUSIC_STOP = 1123 / 30.0
+    def clap():
+        n = int(0.09 * SR)
+        t = np.arange(n) / SR
+        return hp_fast(rng.standard_normal(n).astype(np.float32) * np.exp(-t * 38), 1600) * 0.24
+
+    # Dead-stop before "So did staying ugly kill it?" (f886)
+    MUSIC_STOP = 886 / 30.0
     bar = 0
     tt = 0.0
     while tt < MUSIC_STOP:
@@ -95,74 +100,98 @@ def main():
             tb = tt + b * beat
             if tb >= MUSIC_STOP:
                 break
-            place(music, kick(), tb, 0.44 if b % 2 == 0 else 0.20)
-            place(music, hat(), tb + beat * 0.5, 0.32)
-            place(music, pluck(midi(root), 0.30), tb, 0.30)
-            place(music, pluck(midi(ch[b % 3]), 0.19), tb + beat * 0.5, 0.21)
+            place(music, kick(), tb, 0.56 if b % 2 == 0 else 0.38)
+            if b in (1, 3):
+                place(music, clap(), tb, 0.45)
+            place(music, hat(), tb + beat * 0.5, 0.40)
+            place(music, pluck(midi(root), 0.22), tb, 0.34)
+            place(music, pluck(midi(ch[b % 3]), 0.16), tb + beat * 0.5, 0.24)
+            place(music, pluck(midi(ch[(b + 1) % 3] + 12), 0.12), tb + beat * 0.25, 0.13)
         bar += 1
         tt += beat * 4
 
-    i0 = max(0, int((MUSIC_STOP - 0.06) * SR))
+    i0 = max(0, int((MUSIC_STOP - 0.05) * SR))
     i1 = max(i0 + 1, int(MUSIC_STOP * SR))
     music[i0:i1] *= np.linspace(1, 0, i1 - i0)
     music[i1:] = 0.0
 
-    # Tension drone under question + payoff chord on "Craigslist left it ugly, fast, and profitable." (f1513)
+    # Tension drone under question + triumphant chord hit on "$1.03B*" + payoff chord on "ugly, fast, and profitable."
     dn = N - i1
     if dn > 0:
         td = np.arange(dn) / SR
-        drone = (np.sin(2 * np.pi * 65.4 * td) + 0.38 * np.sin(2 * np.pi * 98.0 * td)) * np.minimum(1, td / 0.25)
-        place(music, lp_fast(drone.astype(np.float32), 420), MUSIC_STOP, 0.14)
+        drone = (np.sin(2 * np.pi * 65.4 * td) + 0.42 * np.sin(2 * np.pi * 98.0 * td)) * np.minimum(1, td / 0.20)
+        place(music, lp_fast(drone.astype(np.float32), 450), MUSIC_STOP, 0.15)
 
-    chord_t = np.arange(int(3.2 * SR)) / SR
-    pay_chord = sum(np.sin(2 * np.pi * midi(m) * chord_t) for m in [53, 57, 60, 65, 69]) / 5.0
-    pay_chord *= np.minimum(1, chord_t / 0.06) * np.exp(-chord_t * 0.95)
-    place(music, pay_chord.astype(np.float32), 1513 / 30.0, 0.42)
+    ct1 = np.arange(int(1.8 * SR)) / SR
+    rev_hit = sum(np.sin(2 * np.pi * midi(m) * ct1) for m in [53, 60, 65, 69]) / 4.0
+    rev_hit *= np.minimum(1, ct1 / 0.02) * np.exp(-ct1 * 1.6)
+    place(music, rev_hit.astype(np.float32), 927 / 30.0, 0.36)
 
+    ct2 = np.arange(int(2.6 * SR)) / SR
+    pay_chord = sum(np.sin(2 * np.pi * midi(m) * ct2) for m in [53, 57, 60, 65, 69, 72]) / 6.0
+    pay_chord *= np.minimum(1, ct2 / 0.04) * np.exp(-ct2 * 1.0)
+    place(music, pay_chord.astype(np.float32), 1206 / 30.0, 0.48)
+
+    # ---------------- Punchy rapid-cut SFX ----------------
     sfx = np.zeros(N, dtype=np.float32)
 
-    def whoosh(d=0.38):
+    def whoosh(d=0.28):
         n = int(d * SR)
         t = np.arange(n) / SR
-        return (lp_fast(rng.standard_normal(n).astype(np.float32), 1850) * np.sin(np.pi * t / d) ** 2 * 0.52).astype(np.float32)
+        return (lp_fast(rng.standard_normal(n).astype(np.float32), 2400) * np.sin(np.pi * t / d) ** 2 * 0.62).astype(np.float32)
 
-    def ping(f=1320, d=0.45):
-        n = int(d * SR)
+    def snap():
+        n = int(0.08 * SR)
         t = np.arange(n) / SR
-        return ((np.sin(2 * np.pi * f * t) + 0.45 * np.sin(2 * np.pi * f * 1.5 * t)) * np.exp(-t * 7.0) * 0.42).astype(np.float32)
+        return (hp_fast(rng.standard_normal(n).astype(np.float32) * np.exp(-t * 95), 2200) * 0.55 + np.sin(2 * np.pi * 240 * t) * np.exp(-t * 50) * 0.45).astype(np.float32)
 
-    def thunk(d=0.28):
+    def ping(f=1320, d=0.35):
         n = int(d * SR)
         t = np.arange(n) / SR
-        return (np.sin(2 * np.pi * (82 + 72 * np.exp(-t * 36)) * t) * np.exp(-t * 15) + lp_fast(rng.standard_normal(n).astype(np.float32), 900) * np.exp(-t * 28) * 0.45).astype(np.float32)
+        return ((np.sin(2 * np.pi * f * t) + 0.48 * np.sin(2 * np.pi * f * 1.5 * t)) * np.exp(-t * 8.0) * 0.46).astype(np.float32)
+
+    def thunk(d=0.32):
+        n = int(d * SR)
+        t = np.arange(n) / SR
+        return (np.sin(2 * np.pi * (80 + 95 * np.exp(-t * 36)) * t) * np.exp(-t * 14) + lp_fast(rng.standard_normal(n).astype(np.float32), 1100) * np.exp(-t * 25) * 0.55).astype(np.float32)
 
     def kaching():
-        return np.concatenate([ping(1568, 0.14), ping(2093, 0.52)]).astype(np.float32)
+        return np.concatenate([ping(1568, 0.12), ping(2093, 0.44)]).astype(np.float32)
 
     def sting():
-        n = int(0.85 * SR)
+        n = int(0.75 * SR)
         t = np.arange(n) / SR
-        return (np.sin(2 * np.pi * 55 * t) * np.exp(-t * 3.5) * 0.7 + lp_fast(rng.standard_normal(n).astype(np.float32), 620) * np.exp(-t * 9) * 0.48).astype(np.float32)
+        return (np.sin(2 * np.pi * 55 * t) * np.exp(-t * 3.8) * 0.78 + lp_fast(rng.standard_normal(n).astype(np.float32), 680) * np.exp(-t * 9.5) * 0.52).astype(np.float32)
 
     F = lambda f: f / 30.0
-    place(sfx, ping(1568, 0.35), F(12), 0.42)    # hook reveal
-    place(sfx, whoosh(), F(115), 0.50)           # "Plain blue links."
-    place(sfx, ping(1760, 0.30), F(161), 0.40)   # "White background."
-    place(sfx, ping(1975, 0.30), F(196), 0.40)   # "Zero banner ads."
-    place(sfx, ping(1568, 0.35), F(245), 0.48)   # "~50 employees" card pop
-    place(sfx, whoosh(), F(325), 0.50)           # "That was Craigslist."
-    place(sfx, whoosh(), F(498), 0.48)           # CRT push-in ("moved to the web in 1996")
-    place(sfx, whoosh(), F(647), 0.58)           # "When the dot-com boom hit"
-    place(sfx, ping(2093, 0.25), F(700), 0.42)   # pop-up ping 1
-    place(sfx, ping(1864, 0.25), F(724), 0.42)   # pop-up ping 2
-    place(sfx, whoosh(), F(792), 0.52)           # "Advertisers knocked..."
-    place(sfx, thunk(0.32), F(938), 0.95)        # "NO." stamp slam on "said no."
-    place(sfx, whoosh(), F(968), 0.46)           # "No banners. No clutter."
-    place(sfx, sting(), F(1123), 0.85)           # dead-stop sting: "So did staying ugly kill it?"
-    place(sfx, kaching(), F(1185), 0.78)         # "$1.03B*" estimated billboard pop
-    place(sfx, ping(1760, 0.35), F(1202), 0.48)  # Craigslist logo lockup
-    place(sfx, whoosh(), F(1440), 0.48)          # "Everyone else rebuilt..."
-    place(sfx, ping(2093, 0.48), F(1513), 0.55)  # "ugly, fast, and profitable."
+    place(sfx, snap(), F(2), 0.7)                # instant frame-0 hook punch
+    place(sfx, ping(1568, 0.30), F(10), 0.48)    # "billions" chime
+    place(sfx, snap(), F(90), 0.65)              # "Plain blue links."
+    place(sfx, snap(), F(123), 0.65)             # "White background."
+    place(sfx, snap(), F(150), 0.65)             # "Zero banner ads."
+    place(sfx, whoosh(0.28), F(184), 0.72)       # server-racks cutscene (~50 PEOPLE)
+    place(sfx, ping(1760, 0.30), F(188), 0.55)
+    place(sfx, whoosh(0.22), F(242), 0.60)       # "That was Craigslist."
+    place(sfx, whoosh(0.28), F(274), 0.70)       # SF cable car cutscene
+    place(sfx, snap(), F(341), 0.55)             # email_list cut
+    place(sfx, whoosh(0.28), F(383), 0.72)       # first-server 1996 cutscene
+    place(sfx, whoosh(0.24), F(439), 0.58)       # CRT track slide
+    place(sfx, whoosh(0.30), F(502), 0.80)       # golden dot-com boom whip!
+    place(sfx, ping(2093, 0.22), F(552), 0.52)   # pop-up 1
+    place(sfx, ping(1864, 0.22), F(572), 0.52)   # pop-up 2
+    place(sfx, ping(2349, 0.22), F(594), 0.50)   # pop-up 3
+    place(sfx, whoosh(0.28), F(624), 0.68)       # advertisers knock cut
+    place(sfx, thunk(0.34), F(744), 0.98)        # BIG "NO." stamp slam!
+    place(sfx, snap(), F(765), 0.62)             # "No banners. No clutter."
+    place(sfx, whoosh(0.30), F(806), 0.74)       # SF pyramid cutscene
+    place(sfx, sting(), F(886), 0.92)            # dead-stop sting: "So did staying ugly kill it?"
+    place(sfx, kaching(), F(927), 0.86)          # $100 bill cutscene "$1.03B*"
+    place(sfx, whoosh(0.26), F(1017), 0.68)      # night studio hero reveal
+    place(sfx, ping(1760, 0.30), F(1024), 0.52)
+    place(sfx, snap(), F(1083), 0.56)            # dispute close-up
+    place(sfx, whoosh(0.25), F(1144), 0.70)      # ironic dot-com flashback
+    place(sfx, whoosh(0.30), F(1204), 0.75)      # Dutch roll twist reveal
+    place(sfx, ping(2093, 0.45), F(1216), 0.60)  # payoff sparkle
 
     save_wav(args.music_out, music)
     save_wav(args.sfx_out, sfx)
