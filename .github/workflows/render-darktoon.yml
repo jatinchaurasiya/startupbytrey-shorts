@@ -196,6 +196,7 @@ jobs:
           ffmpeg -v error -y -i "out/${SAFE_TITLE}.mp4" -vf "fps=1,scale=180:-1,tile=5x4" -frames:v 1 out/qa_sheet.jpg || true
           {
             echo "## Rendered Dark-Toon Short: \`${SAFE_TITLE}.mp4\`"
+            echo "> **Download directly below** under **Artifacts** → \`final-video-${{ inputs.title }}\` (kept for 30 days)."
             echo "- **Project**: \`$P\` · **Film**: \`${{ inputs.film }}\`"
             echo "- **Stream info**: \`$INFO\`"
             echo "- **Loudness**: \`$LUFS\`"
