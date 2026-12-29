@@ -34,6 +34,10 @@ on:
         description: "Narration mp3 path relative to project (for the final mux)"
         required: true
         default: "public/narration/slack.mp3"
+      audio_script:
+        description: "Python audio stem generator relative to project"
+        required: false
+        default: "audio/audio.py"
 
 permissions:
   contents: read
@@ -177,7 +181,7 @@ jobs:
           ffmpeg -v error -y -f concat -safe 0 -i "$P/concat.txt" -c:v copy "$P/out/video_silent.mp4"
           # music + SFX stems for this film, mixed under the voice at exactly -6.0 dB (50% gated RMS)
           cd "$P"
-          python3 audio/audio.py
+          python3 "${{ inputs.audio_script || 'audio/audio.py' }}"
           python3 audio/mix.py "${{ inputs.voice }}" music.wav sfx.wav mix_raw.wav
           ffmpeg -v error -y -i mix_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=7" -ar 48000 -ac 2 mix.wav
           ffmpeg -v error -y -i out/video_silent.mp4 -i mix.wav \

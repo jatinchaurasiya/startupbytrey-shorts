@@ -11,6 +11,7 @@ import { GulfMapFilm, MAP_FRAMES } from "./gulf/MapFilm";
 import { GulfLook } from "./gulf/Look";
 import { SUB } from "./inkbeat/core/frame";
 import { SLACK_FRAMES, SlackFilm } from "./startup/SlackFilm";
+import { CRAIGSLIST_FRAMES, CRAIGSLIST_PART, CraigslistFilm } from "./startup/craigslist/CraigslistFilm";
 
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
@@ -45,6 +46,12 @@ export const Root: React.FC = () => (
       const from = i * 76;
       const count = Math.min(76, SLACK_FRAMES - from);
       return <Composition key={i} id={`SlackPart${i + 1}`} component={SlackFilm} durationInFrames={count} fps={30} width={1080} height={1920} defaultProps={{ from, audio: false }} />;
+    })}
+    <Composition id="CraigslistFilm" component={CraigslistFilm} durationInFrames={CRAIGSLIST_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
+    {Array.from({ length: 24 }, (_, i) => {
+      const from = i * CRAIGSLIST_PART;
+      const count = Math.min(CRAIGSLIST_PART, CRAIGSLIST_FRAMES - from);
+      return <Composition key={`cl-${i}`} id={`CraigslistPart${i + 1}`} component={CraigslistFilm} durationInFrames={count} fps={30} width={1080} height={1920} defaultProps={{ from, audio: false }} />;
     })}
   </>
 );

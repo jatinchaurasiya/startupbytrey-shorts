@@ -9,3 +9,7 @@ Real photos via Wikimedia Commons. Keep this file with published videos.
   Author: Jchmrt · Licence: CC BY-SA 4.0 · Source: https://commons.wikimedia.org/wiki/File:Sunset_Toronto_Skyline_Panorama_Crop_from_Snake_Island.jpg
 - **boardroom.jpg** — 150 W 28th Street, New York, United States
   Author: Breather breather · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:Minimalist_meeting_room_(Unsplash).jpg
+- **sf-day.jpg** — Painted Ladies , Alamo Square, San Francisco, California, USA
+  Author: Bernard Gagnon · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:Alamo_Square,_San_Francisco.jpg
+- **sf-night.jpg** — 
+  Author: unknown · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:San_Francisco_by_night_skyline.jpg

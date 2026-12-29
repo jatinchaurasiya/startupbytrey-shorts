@@ -1,0 +1,202 @@
+{
+ "duration": 53.376,
+ "frames30": 1601,
+ "source": "silence-align (cost 1.84)",
+ "segments": [
+  [
+   0.0,
+   3.26077
+  ],
+  [
+   3.86429,
+   4.80773
+  ],
+  [
+   5.38927,
+   6.12158
+  ],
+  [
+   6.56354,
+   7.65394
+  ],
+  [
+   8.17329,
+   10.0723
+  ],
+  [
+   10.8508,
+   11.7674
+  ],
+  [
+   12.15,
+   16.051
+  ],
+  [
+   16.6224,
+   18.6874
+  ],
+  [
+   18.8626,
+   20.9129
+  ],
+  [
+   21.5708,
+   22.914
+  ],
+  [
+   23.2749,
+   26.027
+  ],
+  [
+   26.4125,
+   29.7073
+  ],
+  [
+   30.2839,
+   31.7036
+  ],
+  [
+   32.2769,
+   32.997
+  ],
+  [
+   33.21,
+   33.7331
+  ],
+  [
+   34.2657,
+   36.8569
+  ],
+  [
+   37.456,
+   38.7326
+  ],
+  [
+   39.1983,
+   44.9381
+  ],
+  [
+   45.2976,
+   47.4399
+  ],
+  [
+   48.0207,
+   50.003
+  ],
+  [
+   50.4483,
+   51.244
+  ],
+  [
+   51.3866,
+   52.953
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Companies that made billions by looking as cheap as possible.",
+   "s": 0.0,
+   "e": 3.261
+  },
+  {
+   "text": "Plain blue links.",
+   "s": 3.864,
+   "e": 4.808
+  },
+  {
+   "text": "White background.",
+   "s": 5.389,
+   "e": 6.122
+  },
+  {
+   "text": "Zero banner ads.",
+   "s": 6.564,
+   "e": 7.654
+  },
+  {
+   "text": "And about fifty people running the whole thing.",
+   "s": 8.173,
+   "e": 10.072
+  },
+  {
+   "text": "That was Craigslist.",
+   "s": 10.851,
+   "e": 11.767
+  },
+  {
+   "text": "It started in 1995 as a simple email list in San Francisco,",
+   "s": 12.15,
+   "e": 16.051
+  },
+  {
+   "text": "then moved to the web in 1996 looking like someone forgot to finish designing it.",
+   "s": 16.622,
+   "e": 20.913
+  },
+  {
+   "text": "When the dot-com boom hit,",
+   "s": 21.571,
+   "e": 22.914
+  },
+  {
+   "text": "rivals chased flashy redesigns and pop-ups.",
+   "s": 23.275,
+   "e": 26.027
+  },
+  {
+   "text": "Advertisers knocked on Craigslist's door in 1997.",
+   "s": 26.413,
+   "e": 29.707
+  },
+  {
+   "text": "Founder Craig Newmark said no.",
+   "s": 30.284,
+   "e": 31.704
+  },
+  {
+   "text": "No banners.",
+   "s": 32.277,
+   "e": 32.997
+  },
+  {
+   "text": "No clutter.",
+   "s": 33.21,
+   "e": 33.733
+  },
+  {
+   "text": "Just fees on a handful of job posts and rentals.",
+   "s": 34.266,
+   "e": 36.857
+  },
+  {
+   "text": "So did staying ugly kill it?",
+   "s": 37.456,
+   "e": 38.733
+  },
+  {
+   "text": "In 2018, an industry research firm estimated Craigslist made about one point zero three billion dollars,",
+   "s": 39.198,
+   "e": 44.938
+  },
+  {
+   "text": "though Newmark says outside estimates are inaccurate.",
+   "s": 45.298,
+   "e": 47.44
+  },
+  {
+   "text": "Everyone else rebuilt their site to look rich.",
+   "s": 48.021,
+   "e": 50.003
+  },
+  {
+   "text": "Craigslist left it ugly,",
+   "s": 50.448,
+   "e": 51.244
+  },
+  {
+   "text": "fast, and profitable.",
+   "s": 51.387,
+   "e": 52.953
+  }
+ ]
+}
