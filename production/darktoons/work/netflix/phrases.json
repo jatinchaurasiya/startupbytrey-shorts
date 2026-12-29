@@ -1,0 +1,162 @@
+{
+ "duration": 41.592,
+ "frames30": 1248,
+ "source": "silence-align (cost 1.39)",
+ "segments": [
+  [
+   0.0,
+   1.91821
+  ],
+  [
+   2.11221,
+   2.85804
+  ],
+  [
+   3.01319,
+   3.73727
+  ],
+  [
+   3.93885,
+   8.02723
+  ],
+  [
+   8.25971,
+   12.1286
+  ],
+  [
+   12.3746,
+   16.3296
+  ],
+  [
+   16.5472,
+   20.5401
+  ],
+  [
+   20.7639,
+   21.2567
+  ],
+  [
+   21.4385,
+   24.1526
+  ],
+  [
+   24.3627,
+   28.0117
+  ],
+  [
+   28.2255,
+   29.1549
+  ],
+  [
+   29.3579,
+   30.3635
+  ],
+  [
+   30.5721,
+   31.4641
+  ],
+  [
+   31.6889,
+   34.9871
+  ],
+  [
+   35.211,
+   36.2837
+  ],
+  [
+   36.4476,
+   37.9105
+  ],
+  [
+   38.1219,
+   41.3666
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "They laughed at a fifty million dollar deal.",
+   "s": 0.0,
+   "e": 1.918
+  },
+  {
+   "text": "Ten years later,",
+   "s": 2.112,
+   "e": 2.858
+  },
+  {
+   "text": "they were bankrupt.",
+   "s": 3.013,
+   "e": 3.737
+  },
+  {
+   "text": "In 2000, Netflix was bleeding cash sending DVDs in red envelopes.",
+   "s": 3.939,
+   "e": 8.027
+  },
+  {
+   "text": "So co-founders Reed Hastings and Marc Randolph flew to Dallas to pitch Blockbuster.",
+   "s": 8.26,
+   "e": 12.129
+  },
+  {
+   "text": "Their offer? Buy Netflix for fifty million dollars, and let us run your online business.",
+   "s": 12.375,
+   "e": 16.33
+  },
+  {
+   "text": "Blockbuster had roughly nine thousand stores and about six billion dollars in revenue.",
+   "s": 16.547,
+   "e": 20.54
+  },
+  {
+   "text": "They passed.",
+   "s": 20.764,
+   "e": 21.257
+  },
+  {
+   "text": "According to Randolph, executives barely kept from laughing.",
+   "s": 21.439,
+   "e": 24.153
+  },
+  {
+   "text": "Blockbuster's CEO later confirmed the offer, though he disputes how serious it was.",
+   "s": 24.363,
+   "e": 28.012
+  },
+  {
+   "text": "Netflix didn't quit.",
+   "s": 28.226,
+   "e": 29.155
+  },
+  {
+   "text": "They killed late fees.",
+   "s": 29.358,
+   "e": 30.363
+  },
+  {
+   "text": "Built subscriptions.",
+   "s": 30.572,
+   "e": 31.464
+  },
+  {
+   "text": "Then bet everything on streaming. Blockbuster stayed stuck in brick and mortar.",
+   "s": 31.689,
+   "e": 34.987
+  },
+  {
+   "text": "By September 2010,",
+   "s": 35.211,
+   "e": 36.284
+  },
+  {
+   "text": "Blockbuster filed for bankruptcy.",
+   "s": 36.448,
+   "e": 37.91
+  },
+  {
+   "text": "Giants judge the future by today's stores, not tomorrow's screen.",
+   "s": 38.122,
+   "e": 41.367
+  }
+ ]
+}

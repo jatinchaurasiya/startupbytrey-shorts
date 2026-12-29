@@ -15,6 +15,8 @@ import { CRAIGSLIST_FRAMES, CRAIGSLIST_PART, CraigslistFilm } from "./startup/cr
 import { CraigslistThumb } from "./startup/craigslist/CraigslistThumb";
 import { PS_FRAMES, PS_PART, PlayStationFilm } from "./startup/playstation/PlayStationFilm";
 import { PlayStationThumb } from "./startup/playstation/PlayStationThumb";
+import { NF_FRAMES, NF_PART, NetflixFilm } from "./startup/netflix/NetflixFilm";
+import { NetflixThumb } from "./startup/netflix/NetflixThumb";
 
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
@@ -54,6 +56,13 @@ export const Root: React.FC = () => (
     <Composition id="CraigslistThumb" component={CraigslistThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="PlayStationFilm" component={PlayStationFilm} durationInFrames={PS_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
     <Composition id="PlayStationThumb" component={PlayStationThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="NetflixFilm" component={NetflixFilm} durationInFrames={NF_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
+    <Composition id="NetflixThumb" component={NetflixThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    {Array.from({ length: 24 }, (_, i) => {
+      const from = i * NF_PART;
+      const count = Math.min(NF_PART, NF_FRAMES - from);
+      return <Composition key={`nf-${i}`} id={`NetflixPart${i + 1}`} component={NetflixFilm} durationInFrames={count} fps={30} width={1080} height={1920} defaultProps={{ from, audio: false }} />;
+    })}
     {Array.from({ length: 24 }, (_, i) => {
       const from = i * PS_PART;
       const count = Math.min(PS_PART, PS_FRAMES - from);

@@ -35,3 +35,15 @@ Real photos via Wikimedia Commons. Keep this file with published videos.
   Author: Evan-Amos · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:PSX-Console-wController.jpg
 - **famicom.jpg** — The motherboard for the Nintendo Famicom video game console, model HVC-002. This is Ninten
   Author: Evan-Amos · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Console-FL.jpg
+- **blockbuster-store.jpg** — This is the Blockbuster logo
+  Author: Bayou2099 · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Blockbuster150.JPG
+- **vhs-tapes.jpg** — A bunch of VHS tapes
+  Author: Kskhh · Licence: CC BY-SA 4.0 · Source: https://commons.wikimedia.org/wiki/File:VHS_Tapes.jpg
+- **vhs-shelves.jpg** — VHS Tapes on Library Shelves
+  Author: ParentingPatch · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:VHS_Tapes_on_Library_Shelves.JPG
+- **dvd-disc.jpg** — DVD (bottom side)
+  Author: Marcin Sochacki ( Wanted ) · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:DVD.jpg
+- **dallas-night.jpg** — Highsmith, Carol M, photographer. Dusk view of the skyline, Dallas, Texas. Dallas Texas Un
+  Author: Carol M. Highsmith · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Dallas_night_skyline.jpg
+- **blockbuster-front.jpg** — Storefront of the last Blockbuster, in Bend, OR
+  Author: UpdateNerd · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:The_Last_Blockbuster_storefront.jpg
