@@ -19,6 +19,8 @@ import { NF_FRAMES, NF_PART, NetflixFilm } from "./startup/netflix/NetflixFilm";
 import { NetflixThumb } from "./startup/netflix/NetflixThumb";
 import { SX_FRAMES, SX_PART, SpanxFilm } from "./startup/spanx/SpanxFilm";
 import { SpanxThumb } from "./startup/spanx/SpanxThumb";
+import { WEB_FRAMES, WEB_PART, WebFilm } from "./startup/web/WebFilm";
+import { WebThumb } from "./startup/web/WebThumb";
 
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
@@ -62,6 +64,13 @@ export const Root: React.FC = () => (
     <Composition id="NetflixThumb" component={NetflixThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="SpanxFilm" component={SpanxFilm} durationInFrames={SX_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
     <Composition id="SpanxThumb" component={SpanxThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="WebFilm" component={WebFilm} durationInFrames={WEB_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
+    <Composition id="WebThumb" component={WebThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    {Array.from({ length: 24 }, (_, i) => {
+      const from = i * WEB_PART;
+      const count = Math.min(WEB_PART, WEB_FRAMES - from);
+      return <Composition key={`web-${i}`} id={`WebPart${i + 1}`} component={WebFilm} durationInFrames={count} fps={30} width={1080} height={1920} defaultProps={{ from, audio: false }} />;
+    })}
     {Array.from({ length: 24 }, (_, i) => {
       const from = i * SX_PART;
       const count = Math.min(SX_PART, SX_FRAMES - from);

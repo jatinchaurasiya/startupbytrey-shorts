@@ -55,3 +55,11 @@ Real photos via Wikimedia Commons. Keep this file with published videos.
   Author: Dfwcre8tive · Licence: CC BY 3.0 · Source: https://commons.wikimedia.org/wiki/File:Neiman_Marcus_Flagship_Interior.jpg
 - **neiman-store.jpg** — Interior of flagship Neiman Marcus department store in Dallas, Texas during Christmas.
   Author: Dfwcre8tive · Licence: CC BY 3.0 · Source: https://commons.wikimedia.org/wiki/File:Neimanmarcusinterior01.jpg
+- **first-web-server.jpg** — * This NeXT workstation (a NeXTcube , monitor Cern 57503) was used by Tim Berners-Lee as t
+  Author: User:Coolcaesar at en.wikipedia · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg
+- **cern-globe.jpg** — CERN Globe of Science and Innovation at night
+  Author: Maximilien Brice · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:Globe_of_Science_and_Innovation_4_(Night).jpg
+- **earth-night.jpg** — This image of the earth at night is a composite assembled from data acquired by the Suomi 
+  Author: NASA Earth Observatory · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg
+- **earth-lights.jpg** — Collection: NASA Scientific Visualization Studio Collection Title: Earth at Night 2001 Ins
+  Author: NASA · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Earth_at_Night_2001.jpg

@@ -1,0 +1,143 @@
+{
+ "duration": 41.736,
+ "frames30": 1252,
+ "source": "silence-align (cost 5.19)",
+ "segments": [
+  [
+   0.0,
+   3.12677
+  ],
+  [
+   3.33767,
+   7.54625
+  ],
+  [
+   7.76542,
+   10.3592
+  ],
+  [
+   10.5746,
+   15.3364
+  ],
+  [
+   15.5514,
+   16.7307
+  ],
+  [
+   16.9439,
+   18.164
+  ],
+  [
+   18.3853,
+   25.959
+  ],
+  [
+   26.1852,
+   26.8654
+  ],
+  [
+   27.0868,
+   27.8861
+  ],
+  [
+   28.14,
+   29.0951
+  ],
+  [
+   29.2866,
+   30.0703
+  ],
+  [
+   30.3235,
+   31.2841
+  ],
+  [
+   31.507,
+   32.8039
+  ],
+  [
+   32.9345,
+   38.0175
+  ],
+  [
+   38.1413,
+   39.3875
+  ],
+  [
+   39.6044,
+   41.4952
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "He invented the World Wide Web, and gave it away for zero dollars.",
+   "s": 0.0,
+   "e": 3.127
+  },
+  {
+   "text": "In 1989, British scientist Tim Berners-Lee worked at CERN in Switzerland. He wrote a simple proposal to link documents across computers.",
+   "s": 3.338,
+   "e": 7.546
+  },
+  {
+   "text": "By 1990, running on a single NeXT computer in his office,",
+   "s": 7.765,
+   "e": 10.359
+  },
+  {
+   "text": "he launched the very first website. It even had a handwritten warning: do not power it down.",
+   "s": 10.575,
+   "e": 15.336
+  },
+  {
+   "text": "He could have locked it down with patents and royalties.",
+   "s": 15.551,
+   "e": 18.164
+  },
+  {
+   "text": "Instead, on April thirtieth, 1993, CERN released the World Wide Web into the public domain.",
+   "s": 18.385,
+   "e": 25.959
+  },
+  {
+   "text": "No patent.",
+   "s": 26.185,
+   "e": 26.865
+  },
+  {
+   "text": "No royalties.",
+   "s": 27.087,
+   "e": 27.886
+  },
+  {
+   "text": "Completely free.",
+   "s": 28.14,
+   "e": 29.095
+  },
+  {
+   "text": "Because it was free,",
+   "s": 29.287,
+   "e": 30.07
+  },
+  {
+   "text": "anyone could build on it.",
+   "s": 30.323,
+   "e": 31.284
+  },
+  {
+   "text": "Browsers, stores, search engines,",
+   "s": 31.507,
+   "e": 32.804
+  },
+  {
+   "text": "streaming \u2014 a multi-trillion-dollar economy exploded overnight. He gave away the biggest fortune of the century.",
+   "s": 32.934,
+   "e": 38.017
+  },
+  {
+   "text": "And that's the exact reason it conquered the world.",
+   "s": 38.141,
+   "e": 41.495
+  }
+ ]
+}
