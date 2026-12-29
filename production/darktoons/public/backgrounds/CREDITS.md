@@ -63,3 +63,9 @@ Real photos via Wikimedia Commons. Keep this file with published videos.
   Author: NASA Earth Observatory · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:The_earth_at_night.jpg
 - **earth-lights.jpg** — Collection: NASA Scientific Visualization Studio Collection Title: Earth at Night 2001 Ins
   Author: NASA · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Earth_at_Night_2001.jpg
+- **fb-hq.jpg** — Entrance to Facebook headquarters complex in Menlo Park, California
+  Author: LPS.1 · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:Facebook_Headquarters_1_Hacker_Way_Menlo_Park.jpg
+- **mv-station.jpg** — "Mountain View. To San Francisco: 39 8/10 miles. Elevation 76 feet."
+  Author: Runner1928 · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:Mountain_View_California_station_sign.jpg
+- **kyiv-square.jpg** — A Maidan Nezalezhnosti (Independence Square), Kyiv , Ukraine
+  Author: Iceager · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Kyiv_mainsquare.jpg

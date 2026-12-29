@@ -1,0 +1,135 @@
+{
+ "duration": 40.992,
+ "frames30": 1230,
+ "source": "silence-align (cost 1.12)",
+ "segments": [
+  [
+   0.0,
+   1.33067
+  ],
+  [
+   1.56177,
+   5.34844
+  ],
+  [
+   5.56329,
+   9.31121
+  ],
+  [
+   9.53404,
+   10.4283
+  ],
+  [
+   10.5559,
+   13.9048
+  ],
+  [
+   14.1124,
+   15.1716
+  ],
+  [
+   15.3694,
+   16.2342
+  ],
+  [
+   16.3739,
+   18.2471
+  ],
+  [
+   18.4793,
+   20.3193
+  ],
+  [
+   20.4448,
+   21.1448
+  ],
+  [
+   21.2714,
+   23.7152
+  ],
+  [
+   23.9029,
+   25.1913
+  ],
+  [
+   25.3753,
+   31.306
+  ],
+  [
+   31.5269,
+   40.7637
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "He stood in line for food stamps.",
+   "s": 0.0,
+   "e": 1.331
+  },
+  {
+   "text": "Years later, he signed a nineteen billion dollar deal at that exact same door.",
+   "s": 1.562,
+   "e": 5.348
+  },
+  {
+   "text": "At sixteen, Jan Koum moved from Ukraine to Mountain View, California.",
+   "s": 5.563,
+   "e": 9.311
+  },
+  {
+   "text": "Money was tight.",
+   "s": 9.534,
+   "e": 10.428
+  },
+  {
+   "text": "His family relied on food stamps, and he swept floors at a grocery store.",
+   "s": 10.556,
+   "e": 13.905
+  },
+  {
+   "text": "He didn't forget that struggle.",
+   "s": 14.112,
+   "e": 15.172
+  },
+  {
+   "text": "In 2009,",
+   "s": 15.369,
+   "e": 16.234
+  },
+  {
+   "text": "with Brian Acton, he built WhatsApp.",
+   "s": 16.374,
+   "e": 18.247
+  },
+  {
+   "text": "One simple promise: no ads,",
+   "s": 18.479,
+   "e": 20.319
+  },
+  {
+   "text": "no games,",
+   "s": 20.445,
+   "e": 21.145
+  },
+  {
+   "text": "no gimmicks \u2014 just fast messaging for everyone.",
+   "s": 21.271,
+   "e": 23.715
+  },
+  {
+   "text": "It exploded worldwide.",
+   "s": 23.903,
+   "e": 25.191
+  },
+  {
+   "text": "Then in February 2014, Facebook stepped up and bought WhatsApp for about nineteen billion dollars in cash and stock.",
+   "s": 25.375,
+   "e": 31.306
+  },
+  {
+   "text": "Reportedly, Koum insisted on signing the final paperwork on the door of the old Mountain View benefits office. The exact door he once queued at for help became the door that changed his life forever.",
+   "s": 31.527,
+   "e": 40.764
+  }
+ ]
+}
