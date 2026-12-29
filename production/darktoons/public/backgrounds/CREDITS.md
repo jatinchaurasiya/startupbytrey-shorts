@@ -23,3 +23,15 @@ Real photos via Wikimedia Commons. Keep this file with published videos.
   Author: unknown · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:Cable_Car_San_Francisco_2004.jpg
 - **us-100-bill.jpg** — Front of the U.S. $100 Federal Reserve note. Obverse of the series 2006A $100 Federal Rese
   Author: unknown · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Usdollar100front.jpg
+- **spc700-chip.jpg** — S-SMP chip for SFC(on board No.SNES-CPU-RGB-01).
+  Author: Yaca2671 · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:S-SMP_01.jpg
+- **snes-board.jpg** — The motherboard for the Super NES video game console. This is the "1 chip" variant of the 
+  Author: Evan-Amos · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Super-Nintendo-1Chip-Motherboard-Top-Flat.jpg
+- **tokyo-night.jpg** — Night skyline of Shinjuku, Tokyo, Japan. IMG_2268
+  Author: shuets / canvasy from Tokyo, Japan · Licence: CC BY-SA 2.0 · Source: https://commons.wikimedia.org/wiki/File:Shinjuku_night_skyline.jpg
+- **tokyo-neon.jpg** — Shinjuku, Tokyo , at night. Please observe license and properly cite in use outside Wikipe
+  Author: Bobak Ha'Eri · Licence: CC BY 2.5 · Source: https://commons.wikimedia.org/wiki/File:Shinjuku_by_night.jpg
+- **ps1-console.jpg** — A Sony PlayStation (SCPH-5001), shown with a DualShock controller and Memory Card . This i
+  Author: Evan-Amos · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:PSX-Console-wController.jpg
+- **famicom.jpg** — The motherboard for the Nintendo Famicom video game console, model HVC-002. This is Ninten
+  Author: Evan-Amos · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Console-FL.jpg

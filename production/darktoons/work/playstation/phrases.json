@@ -1,0 +1,117 @@
+{
+ "duration": 46.8,
+ "frames30": 1404,
+ "source": "silence-align (cost 2.19)",
+ "segments": [
+  [
+   0.0,
+   3.1725
+  ],
+  [
+   3.29469,
+   7.54206
+  ],
+  [
+   7.71467,
+   10.0881
+  ],
+  [
+   10.2401,
+   19.338
+  ],
+  [
+   19.572,
+   20.3929
+  ],
+  [
+   20.5865,
+   23.1419
+  ],
+  [
+   23.2623,
+   25.4415
+  ],
+  [
+   25.6501,
+   30.9388
+  ],
+  [
+   31.1768,
+   32.8236
+  ],
+  [
+   32.9753,
+   36.2602
+  ],
+  [
+   36.4721,
+   39.0295
+  ],
+  [
+   39.2372,
+   46.5448
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "He secretly built a chip for a rival, and nearly got fired for it.",
+   "s": 0.0,
+   "e": 3.172
+  },
+  {
+   "text": "In the late eighties, Sony engineer Ken Kutaragi watched his daughter play Nintendo.",
+   "s": 3.295,
+   "e": 7.542
+  },
+  {
+   "text": "The graphics were fun, but the sound sounded cheap.",
+   "s": 7.715,
+   "e": 10.088
+  },
+  {
+   "text": "Sony thought video games were just toys. So Kutaragi went behind his bosses' backs and secretly designed Nintendo's legendary S P C seven hundred sound chip. When Sony executives found out,",
+   "s": 10.24,
+   "e": 19.338
+  },
+  {
+   "text": "they exploded.",
+   "s": 19.572,
+   "e": 20.393
+  },
+  {
+   "text": "They wanted him fired immediately. Except Sony's president,",
+   "s": 20.587,
+   "e": 23.142
+  },
+  {
+   "text": "Norio Ohga, stepped in and protected him.",
+   "s": 23.262,
+   "e": 25.442
+  },
+  {
+   "text": "Then Nintendo shocked Sony at C E S in 1991, ditching their C D console deal for Philips.",
+   "s": 25.65,
+   "e": 30.939
+  },
+  {
+   "text": "Sony wanted to quit gaming right there.",
+   "s": 31.177,
+   "e": 32.824
+  },
+  {
+   "text": "Instead, Ohga gave Kutaragi the green light to build his own machine.",
+   "s": 32.975,
+   "e": 36.26
+  },
+  {
+   "text": "In December 1994, Sony launched the PlayStation.",
+   "s": 36.472,
+   "e": 39.029
+  },
+  {
+   "text": "It became the first console to sell over one hundred million units. They almost fired the rebel engineer. Instead, he changed gaming forever.",
+   "s": 39.237,
+   "e": 46.545
+  }
+ ]
+}
