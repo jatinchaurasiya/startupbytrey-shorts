@@ -118,8 +118,8 @@ function outfit(o,id){const c=o.color,a=o.accent||'#c8392f',robe=o.type=='robe',
   return {legs:`<g data-k="legs">${legs}</g>`,torso:`<path d="${P}" fill="${c}" ${S(9)}/><clipPath id="t${id}"><path d="${P}"/></clipPath><g clip-path="url(#t${id})"><g data-k="chest">${d}</g>${shade}</g><path d="${P}" fill="none" ${S(9)}/>`}}
 
 const POSE={ // hand positions [leftX,leftY,rightX,rightY]
-  idle:[-136,-160,136,-160], point:[-136,-160,172,-566], cheer:[-180,-574,180,-574], hips:[-112,-192,112,-192], facepalm:[-136,-160,70,-428], hold:[-136,-160,178,-322], spread:[-262,-300,250,-232]};
-const HANDS={idle:['relaxed','drape'],point:['drape','point'],cheer:['cheer','cheer:8'],hips:['hip','hip'],facepalm:['relaxed','open:-38'],hold:['relaxed','fist'],spread:['rest:30','drape:20']};
+  idle:[-136,-160,136,-160], point:[-136,-160,172,-566], cheer:[-180,-574,180,-574], hips:[-112,-192,112,-192], facepalm:[-136,-160,70,-428], hold:[-136,-160,178,-322], spread:[-262,-300,250,-232], shrug:[-230,-350,230,-350], typing:[-92,-255,92,-255]};
+const HANDS={idle:['relaxed','drape'],point:['drape','point'],cheer:['cheer','cheer:8'],hips:['hip','hip'],facepalm:['relaxed','open:-38'],hold:['relaxed','fist'],spread:['rest:30','drape:20'],shrug:['open:25','open:-25'],typing:['drape:12','drape:-12']};
 const SKIN='#f4eff7';
 let GEO_OVR=null;const geo=(side,hx,hy,pose)=>GEO_OVR?{sx:side*78,sy:-344,cx:GEO_OVR[side][0],cy:GEO_OVR[side][1]}:geo0(side,hx,hy,pose);const geo0=(side,hx,hy,pose)=>{const sx=side*78,sy=-344,sp=pose=='spread',bend=sp?26:pose=='hips'?74:hy>-200?22:40;if(pose=='hold'&&hy<-200)return{sx,sy,cx:sx+side*72,cy:sy+112};if(pose=='facepalm'&&hy<-400)return{sx,sy,cx:sx+side*62,cy:sy+58};return{sx,sy,cx:(sx+hx)/2+side*bend,cy:(sy+hy)/2+(sp?-58:hy<-400?40:12)}};function tube(g,hx,hy,t0,t1,w,w1=w){const L=[],R=[];for(let i=0;i<=14;i++){const k=i/14,t=t0+(t1-t0)*k,u=1-t,x=u*u*g.sx+2*u*t*g.cx+t*t*hx,y=u*u*g.sy+2*u*t*g.cy+t*t*hy;
     let tx=2*u*(g.cx-g.sx)+2*t*(hx-g.cx),ty=2*u*(g.cy-g.sy)+2*t*(hy-g.cy);const n=Math.hypot(tx,ty)||1;tx/=n;ty/=n;const ww=w+(w1-w)*k;
@@ -184,7 +184,12 @@ function hand(side,hx,hy,o,pose,type){const id=++uid,g=geo(side,hx,hy,pose),[ty,
 const PROP={
   mic:(x,y)=>`<g transform="translate(${x} ${y}) rotate(-20)"><rect x="-6" y="-34" width="12" height="46" rx="5" fill="#3b3540" ${S(4)}/><circle cx="0" cy="-44" r="14" fill="#9aa0a8" ${S(5)}/></g>`,
   flag:(x,y)=>`<g transform="translate(${x} ${y})"><line x1="0" y1="20" x2="0" y2="-90" ${S(6)}/><path d="M0,-90 L60,-82 L60,-48 L0,-56Z" fill="#f2c23a" ${S(5)}/><circle cx="26" cy="-70" r="6" fill="#d9981a"/></g>`,
-  paper:(x,y)=>`<g transform="translate(${x-6} ${y}) rotate(8)"><rect x="-26" y="-56" width="52" height="66" rx="4" fill="#fbf3dc" ${S(5)}/><path d="M-14,-40 h28 M-14,-26 h22 M-14,-12 h26" stroke="${O}" stroke-width="4" opacity=".5" stroke-linecap="round"/></g>`};
+  paper:(x,y)=>`<g transform="translate(${x-6} ${y}) rotate(8)"><rect x="-26" y="-56" width="52" height="66" rx="4" fill="#fbf3dc" ${S(5)}/><path d="M-14,-40 h28 M-14,-26 h22 M-14,-12 h26" stroke="${O}" stroke-width="4" opacity=".5" stroke-linecap="round"/></g>`,
+  phone:(x,y)=>`<g transform="translate(${x} ${y}) rotate(-12)"><rect x="-18" y="-44" width="36" height="64" rx="7" fill="#1c2434" ${S(4.5)}/><rect x="-13" y="-36" width="26" height="46" rx="3" fill="#4cc9f0"/><circle cx="0" cy="14" r="2.5" fill="#9aa8bc"/></g>`,
+  coffee:(x,y)=>`<g transform="translate(${x+4} ${y}) rotate(5)"><path d="M-18,-36 h36 l-5,44 h-26Z" fill="#f5ede0" ${S(4.5)}/><rect x="-21" y="-42" width="42" height="9" rx="3" fill="#3b261c" ${S(4)}/><rect x="-16" y="-22" width="32" height="16" fill="#d9773b"/></g>`,
+  cash:(x,y)=>`<g transform="translate(${x} ${y}) rotate(-10)"><rect x="-32" y="-26" width="64" height="36" rx="4" fill="#46b868" ${S(4.5)}/><rect x="-10" y="-26" width="20" height="36" fill="#ffe047" ${S(3.5)}/><text x="0" y="-1" text-anchor="middle" font-size="22" font-weight="900" fill="#143a20">$</text></g>`,
+  usb:(x,y)=>`<g transform="translate(${x} ${y}) rotate(-18)"><rect x="-12" y="-28" width="24" height="44" rx="5" fill="#0061ff" ${S(4.5)}/><rect x="-8" y="-46" width="16" height="20" rx="2" fill="#d2dce8" ${S(4)}/></g>`,
+  camera:(x,y)=>`<g transform="translate(${x} ${y}) rotate(-6)"><rect x="-30" y="-30" width="60" height="40" rx="7" fill="#252c3b" ${S(4.5)}/><rect x="-12" y="-38" width="24" height="10" rx="3" fill="#39445a" ${S(4)}/><circle cx="2" cy="-10" r="14" fill="#5b6e8c" ${S(4)}/><circle cx="2" cy="-10" r="7" fill="#182234"/><circle cx="-18" cy="-21" r="4" fill="#ff4b5c"/></g>`};
 
 /* ---------- full character: origin at the feet, about 290 tall ---------- */
 function character(c,expr,pose,L){const id=++uid,e=(L&&L.e)||EXPR[expr||c.expr||'neutral'],p=(L&&L.hands)||POSE[pose||c.pose||'idle'],oc=c.outfit.color,bl=L?L.blink:1,mo=L?L.mouthOpen:1;
@@ -242,6 +247,6 @@ export const charLive=(c,st,px=2)=>{uid=0;const A=st.a,B=st.b||st.a,k=st.b?st.k:
     hairF:`translate(${f(yaw*6)} ${f(pitch*4)}) scale(${f(1-a*.03)} 1)`,hat:`translate(${f(yaw*4)} ${f(-pitch*3)})`,
     face:`translate(${f(yaw*19)} ${f(pitch*11)}) scale(${f(1-a*.08)} ${f(1-Math.abs(pitch)*.05)})`,chest:`translate(${f(yaw*11)} 0)`,legs:`translate(${f(-yaw*3)} 0)`,
     armL:`translate(${f(yaw*(yaw>0?8:3))} ${f(yaw>0?yaw*2:0)})`,armR:`translate(${f(yaw*(yaw<0?8:3))} ${f(yaw<0?-yaw*2:0)})`};
-  GEO_OVR=ovr;let s;try{s=character(c,null,A.pose,{e:{b,e:pick.e,m:st.mouth||pick.m,x:pick.x},hands,ht,blink:Math.max(.08,st.blink==null?1:st.blink),mouthOpen:Math.max(.15,st.mouthOpen==null?1:st.mouthOpen)})}finally{GEO_OVR=null}
+  GEO_OVR=ovr;let s;try{s=character(c,null,k>=0.45?B.pose:A.pose,{e:{b,e:pick.e,m:st.mouth||pick.m,x:pick.x},hands,ht,blink:Math.max(.08,st.blink==null?1:st.blink),mouthOpen:Math.max(.15,st.mouthOpen==null?1:st.mouthOpen)})}finally{GEO_OVR=null}
   s=s.replace(/data-k="(\w+)"/g,(q,n)=>m[n]?`data-k="${n}" transform="${m[n]}"`:q);
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-330 -700 660 720" width="'+660*px+'" height="'+720*px+'">'+DEFS+xml(s)+'</svg>'};

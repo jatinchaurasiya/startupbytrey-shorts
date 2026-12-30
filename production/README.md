@@ -2,9 +2,10 @@
 
 Complete production pipeline for vertical startup/founder Shorts. **Content system unchanged**
 (Ahmed-style premise → dated story → escalation → twist, 1 story per video, under ~60s, random
-topic deck in `../content/`), **visuals replaced**: no stick figures — full inkbeat 3D toon
-characters in dressed sets, light **and** dark scenes in saturated colour, proper company
-logos, and real photo backgrounds where a location matters.
+topic deck in `../content/`), **visuals upgraded**: **crisp hand-drawn 2D SVG cartoon cutouts**
+(`perform2D` + `Cutout` + `rig2d.gen.js` via `src/startup/motion/actor2d.tsx` — **no clunky 3D
+`Character3D` models and no stick figures**) acting inside richly dressed, lit 3D sets with moving
+backgrounds, live animated screens, 2.5D cutaways, proper company logos, and real photo backdrops.
 
 ```
 production/
@@ -25,7 +26,7 @@ production/
 
 ## Rules for every new film (enforced by the skill)
 
-1. **Characters**: inkbeat `Character3D` family only (see `src/startup/cast.ts`). Never stick/bean figures.
+1. **Characters (2D ONLY)**: hand-drawn 2D SVG cartoon cutouts via `perform2D()` + `<Cutout>` + `useLiveSprites` + `<Redraw>` from `src/startup/motion/actor2d.tsx` (`src/gulf/rig2d.gen.js`). **Never use 3D `Character3D` models and never stick figures.**
 2. **Light + dark, both in colour**: every film mixes at least one bright act (`day`/`golden`) and one
    dark act (`night`/`lamp`/`cold`). Moods live in `src/inkbeat/core/moods.ts`; keep faces lit with `CastLight`.
 3. **Proper logos**: whenever a company/firm is named on screen, show its real logo —
