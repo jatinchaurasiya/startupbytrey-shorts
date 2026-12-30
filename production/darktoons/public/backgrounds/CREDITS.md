@@ -69,3 +69,13 @@ Real photos via Wikimedia Commons. Keep this file with published videos.
   Author: Runner1928 · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:Mountain_View_California_station_sign.jpg
 - **kyiv-square.jpg** — A Maidan Nezalezhnosti (Independence Square), Kyiv , Ukraine
   Author: Iceager · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Kyiv_mainsquare.jpg
+- **mit-dome.jpg** — HDR image of the Great Dome and Killian Court at the Massachusetts Institute of Technology
+  Author: Madcoverboy ( talk ) · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:MIT_Killian_Court.jpg
+- **sf-office.jpg** — A wide angle photo people in of the office of the Wikimedia Foundation in San Francisco.
+  Author: Ter-burg · Licence: CC BY 4.0 · Source: https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_office_in_San_Francisco_01.jpg
+- **usb-drive.jpg** — USB flash drive, 1TB
+  Author: EU+Mexico · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:USB_flash_drive%2C_1TB.jpg
+- **laptop-code.jpg** — Tirza van Dijk 2016
+  Author: Tirza van Dijk tirzavandijk · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:Laptop_coding_programs_(Unsplash).jpg
+- **macro-code.jpg** — Marc Mueller 2017
+  Author: Marc Mueller seven11nash · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg

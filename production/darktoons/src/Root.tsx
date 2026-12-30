@@ -23,6 +23,8 @@ import { WEB_FRAMES, WEB_PART, WebFilm } from "./startup/web/WebFilm";
 import { WebThumb } from "./startup/web/WebThumb";
 import { WA_FRAMES, WA_PART, WhatsAppFilm } from "./startup/whatsapp/WhatsAppFilm";
 import { WhatsAppThumb } from "./startup/whatsapp/WhatsAppThumb";
+import { DB_FRAMES, DB_PART, DropboxFilm } from "./startup/dropbox/DropboxFilm";
+import { DropboxThumb } from "./startup/dropbox/DropboxThumb";
 
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
@@ -70,6 +72,13 @@ export const Root: React.FC = () => (
     <Composition id="WebThumb" component={WebThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="WhatsAppFilm" component={WhatsAppFilm} durationInFrames={WA_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
     <Composition id="WhatsAppThumb" component={WhatsAppThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="DropboxFilm" component={DropboxFilm} durationInFrames={DB_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
+    <Composition id="DropboxThumb" component={DropboxThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    {Array.from({ length: 24 }, (_, i) => {
+      const from = i * DB_PART;
+      const count = Math.min(DB_PART, DB_FRAMES - from);
+      return <Composition key={`db-${i}`} id={`DropboxPart${i + 1}`} component={DropboxFilm} durationInFrames={count} fps={30} width={1080} height={1920} defaultProps={{ from, audio: false }} />;
+    })}
     {Array.from({ length: 24 }, (_, i) => {
       const from = i * WA_PART;
       const count = Math.min(WA_PART, WA_FRAMES - from);

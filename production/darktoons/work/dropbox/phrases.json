@@ -1,0 +1,117 @@
+{
+ "duration": 36.696,
+ "frames30": 1101,
+ "source": "silence-align (cost 4.30)",
+ "segments": [
+  [
+   0.0,
+   3.61417
+  ],
+  [
+   3.76096,
+   12.7782
+  ],
+  [
+   12.9282,
+   13.4736
+  ],
+  [
+   13.6178,
+   14.8148
+  ],
+  [
+   14.9534,
+   17.56
+  ],
+  [
+   17.7476,
+   20.8268
+  ],
+  [
+   21.0335,
+   21.5499
+  ],
+  [
+   21.678,
+   26.6727
+  ],
+  [
+   26.8348,
+   29.406
+  ],
+  [
+   29.5791,
+   30.9869
+  ],
+  [
+   31.1552,
+   32.1843
+  ],
+  [
+   32.3444,
+   36.4567
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Dropbox got seventy-five thousand users overnight \u2014 with a fake demo video. In 2007,",
+   "s": 0.0,
+   "e": 3.614
+  },
+  {
+   "text": "MIT grad Drew Houston forgot his USB drive on a bus from Boston to New York. So he started coding a folder that synced itself. One problem. The real app was buggy.",
+   "s": 3.761,
+   "e": 12.778
+  },
+  {
+   "text": "It crashed.",
+   "s": 12.928,
+   "e": 13.474
+  },
+  {
+   "text": "Nobody could safely download it.",
+   "s": 13.618,
+   "e": 14.815
+  },
+  {
+   "text": "So he didn't ship software. He shot a three-minute screen demo.",
+   "s": 14.953,
+   "e": 17.56
+  },
+  {
+   "text": "Packed it with geeky in-jokes for early adopters on Digg.",
+   "s": 17.748,
+   "e": 20.827
+  },
+  {
+   "text": "Wait for the jump.",
+   "s": 21.034,
+   "e": 21.55
+  },
+  {
+   "text": "Overnight, Dropbox's beta waitlist exploded. Five thousand. To seventy-five thousand people.",
+   "s": 21.678,
+   "e": 26.673
+  },
+  {
+   "text": "No finished launch. No giant ad budget. You see,",
+   "s": 26.835,
+   "e": 29.406
+  },
+  {
+   "text": "people didn't wait for a file tool.",
+   "s": 29.579,
+   "e": 30.987
+  },
+  {
+   "text": "They signed up for the feeling.",
+   "s": 31.155,
+   "e": 32.184
+  },
+  {
+   "text": "Which is how Dropbox got seventy-five thousand users overnight \u2014 with a fake demo video.",
+   "s": 32.344,
+   "e": 36.457
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+Founders who sold a video instead of a product.
+
+In 2007, MIT graduate Drew Houston forgot his USB drive on a bus from Boston to New York. Frustrated, he began coding Dropbox to sync files automatically.
+
+When he wanted users to try it, the real software was still buggy and hard to explain.
+
+So instead of shipping code, he posted a three-minute demo video filled with inside jokes for early adopters on Digg.
+
+Overnight, Dropbox's beta waiting list jumped from five thousand to seventy-five thousand people.
+
+The video was the product test. People signed up for a feeling, not a file.
