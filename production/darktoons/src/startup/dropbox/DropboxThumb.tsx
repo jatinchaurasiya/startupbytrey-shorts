@@ -27,7 +27,7 @@ export const DropboxThumb: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#08132b" }}>
       <View mood={moodOf("night")} cam={cam} t={1.8} focus={[0, 1.75, -1.2]} blur={0.7} exposure={0.1} sky={false}>
-        <DropboxStageSet barProg={1} logoSign={1} valSign={1} kind="waitlist_75k" />
+        <DropboxStageSet barProg={1} logoSign={1} valSign={1} mode="counter_jump" progress={1} t={1.8} confettiT={-1} />
         <Character3D
           {...DREW}
           position={[-0.95, 0, -1.15]}
@@ -35,6 +35,8 @@ export const DropboxThumb: React.FC = () => {
           t={1.8}
           face={{ eyes: "open", mouth: "grin", brows: "raised" }}
           pose={{ armL: [8, 10], armR: [158, 18], armRFwd: 15, headTilt: -5 }}
+          hold="camera"
+          holdSide="R"
           faceCamera={cam.pos}
         />
         <CastLight at={headOf([-0.95, 0, -1.15], DREW.height, DREW.build)} cam={cam.pos} mood={moodOf("night")} k={0.92} />
