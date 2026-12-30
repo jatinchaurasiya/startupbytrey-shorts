@@ -6,8 +6,8 @@ import { CLOTH } from "./family";
 import { Inked } from "./Inked";
 import { charMat } from "./material";
 
-export type HandPropKind = "mug" | "key" | "book" | "phone";
-export const HAND_PROPS: HandPropKind[] = ["mug", "key", "book", "phone"];
+export type HandPropKind = "mug" | "key" | "book" | "phone" | "usb" | "paper" | "cash" | "mic" | "camera";
+export const HAND_PROPS: HandPropKind[] = ["mug", "key", "book", "phone", "usb", "paper", "cash", "mic", "camera"];
 
 const rounded = (w: number, h: number, d: number, r: number) => {
   const s = new THREE.Shape();
@@ -62,7 +62,26 @@ const G = () => {
   const cam = new THREE.CylinderGeometry(0.0035, 0.0035, 0.002, 12);
   cam.rotateX(Math.PI / 2);
   cam.translate(0.01, 0.034, -0.0055);
-  geos = { bow, shaft, bit1, bit2, mug, stripe, drink, handle, cover, pages, band, phone, screen, cam };
+  // usb: sleek body + metal connector plug
+  const usbBody = rounded(0.024, 0.062, 0.012, 0.005);
+  const usbPlug = new THREE.BoxGeometry(0.016, 0.022, 0.008);
+  usbPlug.translate(0, 0.042, 0);
+  // paper: crisp contract / pitch sheet
+  const paper = new THREE.BoxGeometry(0.115, 0.145, 0.004);
+  const paperLine = new THREE.BoxGeometry(0.082, 0.01, 0.005);
+  // cash: green bill stack + wrapper band
+  const cash = rounded(0.088, 0.046, 0.018, 0.004);
+  const cashBand = new THREE.BoxGeometry(0.022, 0.049, 0.021);
+  // mic: handheld broadcast microphone (handle + mesh ball)
+  const micHandle = cyl(0.011, 0.015, 0.092, -0.042, 16);
+  const micHead = new THREE.SphereGeometry(0.026, 16, 12);
+  micHead.translate(0, 0.062, 0);
+  // camera: classic compact/retro camera body + lens barrel (great for Kodak & demo shoots)
+  const camBody = rounded(0.095, 0.062, 0.038, 0.008);
+  const camLens = new THREE.CylinderGeometry(0.022, 0.024, 0.026, 18);
+  camLens.rotateX(Math.PI / 2);
+  camLens.translate(0, -0.002, 0.026);
+  geos = { bow, shaft, bit1, bit2, mug, stripe, drink, handle, cover, pages, band, phone, screen, cam, usbBody, usbPlug, paper, paperLine, cash, cashBand, micHandle, micHead, camBody, camLens };
   return geos;
 };
 
@@ -103,6 +122,43 @@ export const HandProp: React.FC<{ kind: HandPropKind }> = ({ kind }) => {
           <Inked geo={g.phone} mat={charMat(CLOTH.graphite, { spec: 0.6, gloss: 0.4 })} ink={0.004} />
           <Inked geo={g.screen} mat={charMat("#1f3b5c", { spec: 0.8, gloss: 0.6, emissive: "#163049" })} ink={0} />
           <Inked geo={g.cam} mat={charMat("#101218", { spec: 1 })} ink={0} />
+        </group>
+      );
+    case "usb":
+      return (
+        <group position={[0, 0.025, 0.025]} rotation={[0.25, 0, 0]}>
+          <Inked geo={g.usbBody} mat={charMat("#1a6eff", { spec: 0.7, gloss: 0.4 })} ink={0.004} />
+          <Inked geo={g.usbPlug} mat={charMat("#cfd8e3", { spec: 0.9, gloss: 0.6 })} ink={0.0035} />
+        </group>
+      );
+    case "paper":
+      return (
+        <group position={[0, 0.055, 0.032]} rotation={[0.28, 0, -0.08]}>
+          <Inked geo={g.paper} mat={charMat("#f8f3e6", { spec: 0.1 })} ink={0.0045} />
+          <mesh geometry={g.paperLine} material={charMat("#30405a")} position={[0, 0.036, 0.002]} />
+          <mesh geometry={g.paperLine} material={charMat("#d9483b")} position={[0, 0.008, 0.002]} />
+          <mesh geometry={g.paperLine} material={charMat("#30405a")} position={[0, -0.02, 0.002]} />
+        </group>
+      );
+    case "cash":
+      return (
+        <group position={[0, 0.025, 0.03]} rotation={[0.3, 0, 0.12]}>
+          <Inked geo={g.cash} mat={charMat("#38a85c", { spec: 0.25 })} ink={0.0045} />
+          <Inked geo={g.cashBand} mat={charMat("#f5d76e", { spec: 0.3 })} ink={0.003} />
+        </group>
+      );
+    case "mic":
+      return (
+        <group position={[0, 0.035, 0.022]} rotation={[0.22, 0, 0]}>
+          <Inked geo={g.micHandle} mat={charMat("#1d2330", { spec: 0.6, gloss: 0.4 })} ink={0.004} />
+          <Inked geo={g.micHead} mat={charMat("#c4cdd9", { spec: 0.85, gloss: 0.5 })} ink={0.0042} />
+        </group>
+      );
+    case "camera":
+      return (
+        <group position={[0, 0.035, 0.035]} rotation={[0.15, 0, 0]}>
+          <Inked geo={g.camBody} mat={charMat("#222630", { spec: 0.7, gloss: 0.4 })} ink={0.0045} />
+          <Inked geo={g.camLens} mat={charMat("#4a5568", { spec: 0.9, gloss: 0.6 })} ink={0.004} />
         </group>
       );
     default:
