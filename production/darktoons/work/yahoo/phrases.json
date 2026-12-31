@@ -1,0 +1,179 @@
+{
+ "duration": 46.497959,
+ "frames30": 1395,
+ "source": "silence-align (cost 1.55)",
+ "segments": [
+  [
+   0.0,
+   2.84395
+  ],
+  [
+   3.10506,
+   3.74848
+  ],
+  [
+   4.11934,
+   5.37975
+  ],
+  [
+   5.60331,
+   9.58603
+  ],
+  [
+   9.90751,
+   10.4349
+  ],
+  [
+   10.7185,
+   11.6732
+  ],
+  [
+   11.8528,
+   14.1661
+  ],
+  [
+   14.5186,
+   15.1449
+  ],
+  [
+   15.4489,
+   15.983
+  ],
+  [
+   16.1697,
+   20.0943
+  ],
+  [
+   20.4656,
+   20.9159
+  ],
+  [
+   21.0482,
+   22.7586
+  ],
+  [
+   23.1839,
+   26.6471
+  ],
+  [
+   26.8295,
+   28.6012
+  ],
+  [
+   28.8988,
+   29.7938
+  ],
+  [
+   30.157,
+   33.5471
+  ],
+  [
+   33.9152,
+   39.0057
+  ],
+  [
+   39.2995,
+   41.9731
+  ],
+  [
+   42.2737,
+   45.1286
+  ],
+  [
+   45.2742,
+   46.497959
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Everyone says Yahoo rejected Google for a million dollars.",
+   "s": 0.0,
+   "e": 2.844
+  },
+  {
+   "text": "Wrong company.",
+   "s": 3.105,
+   "e": 3.748
+  },
+  {
+   "text": "Early 1999.",
+   "s": 4.119,
+   "e": 5.38
+  },
+  {
+   "text": "Larry Page and Sergey Brin wanted to go back to Stanford \u2014 so they offered to sell Google.",
+   "s": 5.603,
+   "e": 9.586
+  },
+  {
+   "text": "Price tag?",
+   "s": 9.908,
+   "e": 10.435
+  },
+  {
+   "text": "One million dollars.",
+   "s": 10.719,
+   "e": 11.673
+  },
+  {
+   "text": "Negotiated down to seven hundred fifty thousand.",
+   "s": 11.853,
+   "e": 14.166
+  },
+  {
+   "text": "Who said no?",
+   "s": 14.519,
+   "e": 15.145
+  },
+  {
+   "text": "Excite.",
+   "s": 15.449,
+   "e": 15.983
+  },
+  {
+   "text": "Their CEO thought a search engine that sends users away fast would kill their portal ads.",
+   "s": 16.17,
+   "e": 20.094
+  },
+  {
+   "text": "Wait \u2014 Yahoo's blunder came three years later.",
+   "s": 20.466,
+   "e": 22.759
+  },
+  {
+   "text": "In 2002, Yahoo offered three billion dollars to buy Google.",
+   "s": 23.184,
+   "e": 26.647
+  },
+  {
+   "text": "Page and Brin countered at five billion.",
+   "s": 26.829,
+   "e": 28.601
+  },
+  {
+   "text": "Yahoo walked away.",
+   "s": 28.899,
+   "e": 29.794
+  },
+  {
+   "text": "Google went public in 2004 and became a multi-trillion-dollar empire.",
+   "s": 30.157,
+   "e": 33.547
+  },
+  {
+   "text": "Then in 2017, Yahoo sold its core business to Verizon for four point four eight billion.",
+   "s": 33.915,
+   "e": 39.006
+  },
+  {
+   "text": "Less than the price they refused for Google fifteen years earlier.",
+   "s": 39.3,
+   "e": 41.973
+  },
+  {
+   "text": "Which is why everyone remembers the wrong rejection \u2014 the real one cost trillions.",
+   "s": 42.274,
+   "e": 46.498
+  }
+ ]
+}

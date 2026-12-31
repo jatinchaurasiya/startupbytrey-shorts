@@ -95,3 +95,5 @@ Real photos via Wikimedia Commons. Keep this file with published videos.
   Author: Kentaro Iemoto from Tokyo, Japan · Licence: CC BY-SA 2.0 · Source: https://commons.wikimedia.org/wiki/File:Runway_16R,_Narita_Airport_(4055519259).jpg
 - **vegas-sign.jpg** — Welcome to Fabulous Las Vegas sign in Las Vegas , Nevada
   Author: Thomas Wolf , www.foto-tw.de · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:Welcome_to_Fabulous_Las_Vegas.jpg
+- **googleplex.jpg** — Googleplex Headquarters, Mountain View, US
+  Author: Asoundd · Licence: CC BY-SA 4.0 · Source: https://commons.wikimedia.org/wiki/File:Googleplex_HQ_(cropped).jpg

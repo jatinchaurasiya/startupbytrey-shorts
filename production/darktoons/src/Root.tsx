@@ -35,6 +35,8 @@ import { IG_FRAMES, IG_PART, InstagramFilm } from "./startup/instagram/Instagram
 import { InstagramThumb } from "./startup/instagram/InstagramThumb";
 import { FX_FRAMES, FX_PART, FedexFilm } from "./startup/fedex/FedexFilm";
 import { FedexThumb } from "./startup/fedex/FedexThumb";
+import { YH_FRAMES, YH_PART, YahooFilm } from "./startup/yahoo/YahooFilm";
+import { YahooThumb } from "./startup/yahoo/YahooThumb";
 
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
@@ -94,6 +96,13 @@ export const Root: React.FC = () => (
     <Composition id="InstagramThumb" component={InstagramThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="FedexFilm" component={FedexFilm} durationInFrames={FX_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
     <Composition id="FedexThumb" component={FedexThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="YahooFilm" component={YahooFilm} durationInFrames={YH_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
+    <Composition id="YahooThumb" component={YahooThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    {Array.from({ length: 24 }, (_, i) => {
+      const from = i * YH_PART;
+      const count = Math.min(YH_PART, YH_FRAMES - from);
+      return <Composition key={`yh-${i}`} id={`YahooPart${i + 1}`} component={YahooFilm} durationInFrames={count} fps={30} width={1080} height={1920} defaultProps={{ from, audio: false }} />;
+    })}
     {Array.from({ length: 24 }, (_, i) => {
       const from = i * FX_PART;
       const count = Math.min(FX_PART, FX_FRAMES - from);
