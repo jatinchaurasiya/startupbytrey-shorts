@@ -1,0 +1,242 @@
+{
+ "duration": 47.28,
+ "frames30": 1418,
+ "source": "silence-align (cost 4.10)",
+ "segments": [
+  [
+   0.0,
+   3.38321
+  ],
+  [
+   3.51683,
+   4.25808
+  ],
+  [
+   4.39073,
+   5.82765
+  ],
+  [
+   6.02004,
+   6.62885
+  ],
+  [
+   6.7955,
+   7.38462
+  ],
+  [
+   7.56421,
+   8.07417
+  ],
+  [
+   8.20902,
+   8.75192
+  ],
+  [
+   8.90931,
+   9.52719
+  ],
+  [
+   9.69825,
+   10.3602
+  ],
+  [
+   10.51,
+   11.1877
+  ],
+  [
+   11.347,
+   12.0864
+  ],
+  [
+   12.2494,
+   15.6409
+  ],
+  [
+   15.8177,
+   16.4847
+  ],
+  [
+   16.6457,
+   17.2227
+  ],
+  [
+   17.4012,
+   18.0955
+  ],
+  [
+   18.2443,
+   20.4552
+  ],
+  [
+   20.618,
+   24.9272
+  ],
+  [
+   25.0911,
+   26.1923
+  ],
+  [
+   26.3752,
+   27.096
+  ],
+  [
+   27.2535,
+   27.7735
+  ],
+  [
+   27.9643,
+   28.4891
+  ],
+  [
+   28.6132,
+   33.8529
+  ],
+  [
+   34.0098,
+   35.2579
+  ],
+  [
+   35.3975,
+   38.2982
+  ],
+  [
+   38.4887,
+   39.2816
+  ],
+  [
+   39.4573,
+   42.4276
+  ],
+  [
+   42.5943,
+   47.1061
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Instagram started as a failed check-in app \u2014 then they deleted almost everything.",
+   "s": 0.0,
+   "e": 4.258
+  },
+  {
+   "text": "In 2010, Kevin Systrom launched Burbn.",
+   "s": 4.391,
+   "e": 5.828
+  },
+  {
+   "text": "Check-ins.",
+   "s": 6.02,
+   "e": 6.629
+  },
+  {
+   "text": "Plans.",
+   "s": 6.795,
+   "e": 7.385
+  },
+  {
+   "text": "Points.",
+   "s": 7.564,
+   "e": 8.074
+  },
+  {
+   "text": "Maps.",
+   "s": 8.209,
+   "e": 8.752
+  },
+  {
+   "text": "Photos.",
+   "s": 8.909,
+   "e": 9.527
+  },
+  {
+   "text": "It was cluttered.",
+   "s": 9.698,
+   "e": 10.36
+  },
+  {
+   "text": "Confusing.",
+   "s": 10.51,
+   "e": 11.188
+  },
+  {
+   "text": "Going nowhere.",
+   "s": 11.347,
+   "e": 12.086
+  },
+  {
+   "text": "So he and co-founder Mike Krieger checked what users actually clicked.",
+   "s": 12.249,
+   "e": 15.641
+  },
+  {
+   "text": "Not plans.",
+   "s": 15.818,
+   "e": 16.485
+  },
+  {
+   "text": "Not points.",
+   "s": 16.646,
+   "e": 17.223
+  },
+  {
+   "text": "Just photos.",
+   "s": 17.401,
+   "e": 18.096
+  },
+  {
+   "text": "So they threw away almost every line of code.",
+   "s": 18.244,
+   "e": 20.455
+  },
+  {
+   "text": "Kept only photos, likes, and comments. Rebuilt the whole app in eight weeks.",
+   "s": 20.618,
+   "e": 24.927
+  },
+  {
+   "text": "Renamed it Instagram.",
+   "s": 25.091,
+   "e": 26.192
+  },
+  {
+   "text": "October 6,",
+   "s": 26.375,
+   "e": 27.096
+  },
+  {
+   "text": "2010.",
+   "s": 27.253,
+   "e": 27.773
+  },
+  {
+   "text": "Launch day.",
+   "s": 27.964,
+   "e": 28.489
+  },
+  {
+   "text": "Twenty-five thousand users in twenty-four hours. One million in under three months.",
+   "s": 28.613,
+   "e": 33.853
+  },
+  {
+   "text": "Wait for the exit.",
+   "s": 34.01,
+   "e": 35.258
+  },
+  {
+   "text": "Eighteen months after launch \u2014 April 2012 \u2014 Facebook bought Instagram for one billion dollars.",
+   "s": 35.398,
+   "e": 39.282
+  },
+  {
+   "text": "They didn't win by building more. They won by cutting everything else.",
+   "s": 39.457,
+   "e": 42.428
+  },
+  {
+   "text": "Which is how Instagram started as a failed check-in app \u2014 then deleted almost everything.",
+   "s": 42.594,
+   "e": 47.106
+  }
+ ]
+}

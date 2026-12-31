@@ -31,6 +31,8 @@ import { MC_FRAMES, MC_PART, McDonaldsFilm } from "./startup/mcdonalds/McDonalds
 import { McDonaldsThumb } from "./startup/mcdonalds/McDonaldsThumb";
 import { AB_FRAMES, AB_PART, AirbnbFilm } from "./startup/airbnb/AirbnbFilm";
 import { AirbnbThumb } from "./startup/airbnb/AirbnbThumb";
+import { IG_FRAMES, IG_PART, InstagramFilm } from "./startup/instagram/InstagramFilm";
+import { InstagramThumb } from "./startup/instagram/InstagramThumb";
 
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
@@ -86,6 +88,13 @@ export const Root: React.FC = () => (
     <Composition id="McDonaldsThumb" component={McDonaldsThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="AirbnbFilm" component={AirbnbFilm} durationInFrames={AB_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
     <Composition id="AirbnbThumb" component={AirbnbThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="InstagramFilm" component={InstagramFilm} durationInFrames={IG_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
+    <Composition id="InstagramThumb" component={InstagramThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    {Array.from({ length: 24 }, (_, i) => {
+      const from = i * IG_PART;
+      const count = Math.min(IG_PART, IG_FRAMES - from);
+      return <Composition key={`ig-${i}`} id={`InstagramPart${i + 1}`} component={InstagramFilm} durationInFrames={count} fps={30} width={1080} height={1920} defaultProps={{ from, audio: false }} />;
+    })}
     {Array.from({ length: 24 }, (_, i) => {
       const from = i * AB_PART;
       const count = Math.min(AB_PART, AB_FRAMES - from);

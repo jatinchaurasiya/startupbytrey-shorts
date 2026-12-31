@@ -1,0 +1,9 @@
+In 2010, Kevin Systrom built a cluttered check-in app called Burbn. It let users check into locations, earn points, make plans, and share photos — and almost nobody cared.
+
+Together with co-founder Mike Krieger, Systrom looked at how people actually used the app. They deleted nearly every feature and kept only three things: photo sharing, likes, and comments.
+
+In just eight weeks, they rebuilt the entire app and renamed it Instagram. On October 6, 2010, it launched on the App Store and hit 25,000 users on day one.
+
+In under three months, it passed one million users. And just eighteen months after launch, in April 2012, Facebook bought Instagram for one billion dollars.
+
+Sometimes winning isn't about adding more features. It's about deleting almost everything.
