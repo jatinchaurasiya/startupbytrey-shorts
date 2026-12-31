@@ -88,11 +88,13 @@ jobs:
           echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
           echo "$MATRIX"
 
-      - name: Preflight still (frame 0)
+      - name: Preflight still (frame 0) & full-HD thumbnail
         working-directory: ${{ inputs.project }}
         run: |
           npx remotion still src/index.ts "${{ inputs.film }}Film" out/preflight.jpg --frame=0 --scale=0.3334 --gl=swangle --timeout=300000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome
           test -s out/preflight.jpg && ls -lh out/preflight.jpg
+          npx remotion still src/index.ts "${{ inputs.film }}Thumb" out/thumbnail.jpg --frame=0 --scale=1 --jpeg-quality=90 --gl=swangle --timeout=300000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome
+          test -s out/thumbnail.jpg && ls -lh out/thumbnail.jpg
 
       - name: Upload preflight still
         uses: actions/upload-artifact@v4
@@ -101,6 +103,14 @@ jobs:
           path: ${{ inputs.project }}/out/preflight.jpg
           if-no-files-found: error
           retention-days: 7
+
+      - name: Upload thumbnail
+        uses: actions/upload-artifact@v4
+        with:
+          name: thumb-${{ inputs.title }}
+          path: ${{ inputs.project }}/out/thumbnail.jpg
+          if-no-files-found: warn
+          retention-days: 30
 
   render:
     needs: preflight

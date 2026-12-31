@@ -85,3 +85,7 @@ Real photos via Wikimedia Commons. Keep this file with published videos.
   Author: Luxhunter68 · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:Kodak_Tower_Rochester_NY.jpg
 - **kodak-film.jpg** — Kodak UltraMax 35mm ISO 400 36 exposures film roll
   Author: Veera.sj · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:Kodak_UltraMax_35mm_ISO_400_36_exposures.jpg
+- **mcd-coffee.jpg** — McCafe coffee cup
+  Author: Maxim75 · Licence: CC BY-SA 4.0 · Source: https://commons.wikimedia.org/wiki/File:McCafe_coffee_cup.jpg
+- **courthouse.jpg** — Courtroom, Hannibal Federal Building and U.S. Courthouse (2013)
+  Author: United States District Court · Licence: Public domain · Source: https://commons.wikimedia.org/wiki/File:Courtroom%2C_Hannibal_Federal_Building_and_U.S._Courthouse_%282013%29.jpg

@@ -1,0 +1,117 @@
+{
+ "duration": 51.816,
+ "frames30": 1554,
+ "source": "silence-align (cost 4.26)",
+ "segments": [
+  [
+   0.0,
+   3.8514
+  ],
+  [
+   4.02271,
+   8.78606
+  ],
+  [
+   8.96731,
+   9.94533
+  ],
+  [
+   10.1312,
+   10.4129
+  ],
+  [
+   10.5628,
+   23.0572
+  ],
+  [
+   23.2267,
+   24.2936
+  ],
+  [
+   24.4622,
+   26.8023
+  ],
+  [
+   26.9703,
+   29.3512
+  ],
+  [
+   29.5113,
+   37.5273
+  ],
+  [
+   37.6931,
+   42.7444
+  ],
+  [
+   42.925,
+   47.1465
+  ],
+  [
+   47.3159,
+   51.5951
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Everyone laughed at the McDonald's hot coffee lawsuit \u2014 until they heard the real temperature.",
+   "s": 0.0,
+   "e": 3.851
+  },
+  {
+   "text": "In 1992, 79-year-old Stella Liebeck spilled drive-thru coffee in her parked car.",
+   "s": 4.023,
+   "e": 8.786
+  },
+  {
+   "text": "Sounds like a joke, right?",
+   "s": 8.967,
+   "e": 9.945
+  },
+  {
+   "text": "Wait.",
+   "s": 10.131,
+   "e": 10.413
+  },
+  {
+   "text": "McDonald's served coffee at 180 to 190 degrees. Hot enough for third-degree burns in seconds. She spent eight days in the hospital needing skin grafts. All she asked for was twenty thousand dollars to pay her medical bills.",
+   "s": 10.563,
+   "e": 23.057
+  },
+  {
+   "text": "McDonald's offered eight hundred.",
+   "s": 23.227,
+   "e": 24.294
+  },
+  {
+   "text": "So in 1994, she went to court.",
+   "s": 24.462,
+   "e": 26.802
+  },
+  {
+   "text": "And the jury saw something shocking.",
+   "s": 26.97,
+   "e": 29.351
+  },
+  {
+   "text": "Over 700 prior burn complaints. The jury hit McDonald's with $2. 7 million in punitive damages \u2014 about two days of coffee sales \u2014 plus $160, 000 compensatory.",
+   "s": 29.511,
+   "e": 37.527
+  },
+  {
+   "text": "The judge cut it to $640, 000, and they settled confidentially under $600, 000.",
+   "s": 37.693,
+   "e": 42.744
+  },
+  {
+   "text": "It sounded like a joke \u2014 until the jury saw how hot it was, and how many people got burned before.",
+   "s": 42.925,
+   "e": 47.147
+  },
+  {
+   "text": "Which is why everyone laughed at the McDonald's hot coffee lawsuit \u2014 until they heard the real temperature.",
+   "s": 47.316,
+   "e": 51.595
+  }
+ ]
+}
