@@ -621,9 +621,9 @@ export const YahooFilm: React.FC<{ from?: number; audio?: boolean }> = ({ from =
         <div
           style={{
             position: "absolute",
-            top: 268,
-            left: 40,
-            right: 140,
+            top: 108,
+            left: 28,
+            right: 28,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",

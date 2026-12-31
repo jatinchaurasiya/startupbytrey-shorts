@@ -156,13 +156,13 @@ export const YahooStageSet: React.FC<{ progress?: number; t?: number }> = ({ pro
       <Trim w={11.8} h={3.8} c="#14081e" />
     </group>
     {/* Official dual banners */}
-    <group position={[-1.55, 2.75, -3.5]}>
-      <M g={boxG(2.55, 1.05, 0.14)} c="#4285f4" tex="metal" p={[0, 0, -0.04]} />
-      <LogoPlane src="logos/google_white.svg" p={[0, 0, 0.05]} w={0.78} h={0.78} />
+    <group position={[-1.25, 2.75, -3.5]}>
+      <M g={boxG(2.2, 1.05, 0.14)} c="#4285f4" tex="metal" p={[0, 0, -0.04]} />
+      <LogoPlane src="logos/google_white.svg" p={[0, 0, 0.05]} w={0.74} h={0.74} />
     </group>
-    <group position={[1.55, 2.75, -3.5]}>
-      <M g={boxG(2.55, 1.05, 0.14)} c="#6001d2" tex="metal" p={[0, 0, -0.04]} />
-      <LogoPlane src="logos/yahoo_white.svg" p={[0, 0, 0.05]} w={2.1} h={0.62} />
+    <group position={[1.18, 2.75, -3.5]}>
+      <M g={boxG(2.35, 1.05, 0.14)} c="#6001d2" tex="metal" p={[0, 0, -0.04]} />
+      <LogoPlane src="logos/yahoo_white.svg" p={[0, 0, 0.05]} w={1.82} h={0.54} />
     </group>
     <group position={[0, 4.25, -3.5]}>
       <M g={boxG(4.1, 1.82, 0.14)} c="#140822" tex="metal" p={[0, 0, -0.05]} />

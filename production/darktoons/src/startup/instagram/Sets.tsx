@@ -147,8 +147,8 @@ export const IGStageSet: React.FC<{
     {/* Official Instagram banner */}
     <group position={[0, 2.75, -3.5]}>
       <M g={boxG(4.45, 1.14, 0.14)} c="#c13584" tex="metal" p={[0, 0, -0.04]} />
-      <LogoPlane src="logos/instagram_white.svg" p={[-1.38, 0, 0.05]} w={0.78} h={0.78} />
-      {showFB ? <LogoPlane src="logos/facebook.svg" p={[1.65, 0, 0.05]} w={0.62} h={0.62} /> : null}
+      <LogoPlane src="logos/instagram_white.svg" p={[-1.38, 0, 0.065]} w={0.78} h={0.78} />
+      {showFB ? <LogoPlane src="logos/facebook.svg" p={[1.65, 0, 0.065]} w={0.62} h={0.62} /> : null}
       <mesh position={[0.25, 0.02, 0.05]} userData={{ outline: false }}>
         <planeGeometry args={[2.55, 0.56]} />
         <meshBasicMaterial
