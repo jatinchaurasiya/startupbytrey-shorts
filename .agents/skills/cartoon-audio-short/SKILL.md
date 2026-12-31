@@ -147,23 +147,24 @@ Build rich, multi-layered 3D sets using `src/startup/motion/props3d.tsx` + inkbe
   - `kineticImpact`: punchy 0.6–1.3 s full-screen comic/editorial slam for 1–3 word lines (`"IT CRASHED."`, `"ZERO ADS."`).
 - **Safe zones**: keep all critical faces, logos, and kinetic captions inside `y: 260..1460` (`bottom >= 380` for captions) and clear of the right `140 px` YouTube Shorts icon rail.
 
-### 4.6 Look & Motion QA Gate (before any full render)
-1. Render a 12-frame shot contact sheet across all acts (`--scale=0.3334` or `0.5`) and inspect: heads cut off, text/logos cropped or mirrored, faces occluded by monitors/props, empty room voids, safe-zone collisions.
-2. **Intra-Shot Motion Strip (MANDATORY)**: render **3 consecutive stills (start / mid / end)** of at least one key 3D acting + `LiveCanvasScreen` shot (e.g. `a+8`, `(a+b)/2`, `b-8`) and inspect them side-by-side to verify:
-   - Character arm/head pose, mouth lip-sync, or world position visibly changed within the shot.
-   - Live screen / moving background / 3D effects visibly progressed.
-   - Camera angle/parallax shifted cleanly without clipping walls or faces.
-Fix any defect and re-verify before pushing to GitHub Actions.
+### 4.6 Static QA & Remote Look Check (**NO LOCAL RENDERING — HARD RULE**)
+**NEVER run `npx remotion render`, `npx remotion still`, or `npx remotion bundle` locally.** All rendering (stills, thumbnails, contact sheets, and final MP4s) happens on **GitHub Actions** (`.github/workflows/render-darktoon.yml`).
+1. Locally, validate cleanly with:
+   - `npx tsc --noEmit` (zero TypeScript errors)
+   - `python3 audio/audio_<slug>.py` + `python3 audio/mix.py` (confirm `-6.0 dB` music lock & SFX peak cap)
+   - Code review of camera coordinates, safe zones (`y: 260..1460`, `bottom >= 380`, right `140 px` clear), `useLiveSprites` + `<Redraw>` placement (unconditional hook calls before any early return!), and text/prop clearances.
+2. Push to `main` and dispatch `.github/workflows/render-darktoon.yml` so GitHub Actions executes preflight frame-0 render, 24-part parallel render, audio mix, and `qa_sheet.jpg` generation.
+3. Inspect the downloaded `qa-sheet-<title>` artifact from GitHub Actions if visual tweaks are needed, then re-dispatch.
 
 ### 4.7 Sound (`audio/audio.py` → stems → `mix.py`)
 Per-film stem generator in `production/darktoons/audio/` (copy `audio.py`/`mix.py` from the Slack film and retime cues to the new shot table). Music: upbeat minimal bed, **dead-stop right before the twist line** + low drone + payoff chord on the last line. SFX on phrase/shot onsets (whoosh ending on each cut, thunk on stamps, chat/notification dings, cash-register on money beats). Mix only with `mix.py`: **music −6.0 dB vs voice (50% gated RMS), SFX ≤ −6.0 dB with peaks ≤ 0.7× voice peak**; final encode loudnorm −14 LUFS. Voice file lives at `public/narration/<slug>.mp3` and is laid over the concatenated parts in the combine job (parts render silent).
 
-### 4.8 Render + Finish (GitHub Actions, Remotion parts pipeline)
-Film compositions are registered in `production/darktoons/src/Root.tsx` as `<Slug>Film` (full, with `<Audio>`) plus silent `<Slug>Part1..N` at `from` offsets. Dispatch **`.github/workflows/render-darktoon.yml`** (`workflow_dispatch`: `project=production/darktoons`, `film=<Slug>`, `title=…`, `total_frames=…`, `parts=4`, `voice=public/narration/<slug>.mp3`):
-- **`preflight`**: installs Chrome, `npm ci`, `tsc --noEmit`, computes the part matrix, renders frame 0 still.
+### 4.8 Render + Finish (GitHub Actions ONLY — No Local Rendering)
+Film compositions are registered in `production/darktoons/src/Root.tsx` as `<Slug>Film` (full, with `<Audio>`), `<Slug>Thumb`, plus silent `<Slug>Part1..24` at `from` offsets. **Never render locally** — push to `main` and dispatch **`.github/workflows/render-darktoon.yml`** (`workflow_dispatch`: `project=production/darktoons`, `film=<Slug>`, `title=…`, `total_frames=…`, `parts=24`, `voice=public/narration/<slug>.mp3`, `audio_script=audio/audio_<slug>.py`):
+- **`preflight`**: installs Chrome, `npm ci`, `tsc --noEmit`, computes the part matrix, renders frame 0 still on CI.
 - **`render` (matrix, max-parallel 4)**: each runner renders one part at `--scale=1 --concurrency=2 --gl=angle --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome`, verifies exact frame count with ffprobe.
-- **`combine`**: downloads parts, stream-copy concat, runs `audio/audio.py` + `mix.py` (−6.0 dB lock), loudnorm −14 LUFS, muxes voice+stems over the silent video, freeze/black QA + `qa_sheet.jpg`, uploads the final 1080×1920 MP4.
-Local fallback: stills loop + `npx remotion render … <Slug>Part<n>` per part (see `production/README.md`), then the same concat/mix steps by hand. Deliver the MP4 with a shot-by-shot summary and state what was checked (stills/contact sheet) and what was not (e.g. not watched at full speed).
+- **`combine`**: downloads parts, stream-copy concat, runs `audio_script` + `mix.py` (−6.0 dB lock), loudnorm −14 LUFS, muxes voice+stems over the silent video, freeze/black QA + `qa_sheet.jpg`, uploads `final-video-<title>` and `qa-sheet-<title>` for direct download from GitHub Actions.
+Immediately return the GitHub Actions run URL, artifact name, and upload copy pack so the user can download the finished MP4 directly from GitHub.
 
 
 ## Stage 5 (Optional, after MP4 approval): Packaging & Growth Assets

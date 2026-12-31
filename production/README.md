@@ -58,18 +58,15 @@ node tools/fetch_backgrounds.mjs night-city skyline-dusk    # as needed; keep CR
 #    shot table timed to the voice phrases (pure function of frame; see src/startup/SlackFilm.tsx)
 npx tsc --noEmit
 
-# 5. Look-check stills at every shot, tile + inspect, fix framing before any full render
-for F in 20 300 900 1500; do
-  npx remotion still src/index.ts <Slug>Film out/f$F.jpg --frame=$F --scale=0.3334 --gl=angle \
-    --timeout=240000 --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome
-done
+# 5. Validate types ONLY (NO local rendering — never run remotion render/still/bundle locally)
+npx tsc --noEmit
 
-# 6. Render on GitHub Actions (parts in parallel -> concat -> voice/stem mux -> QA sheet)
-#    workflow_dispatch: .github/workflows/render-darktoon.yml
-#    or locally:
-npx remotion render src/index.ts <Slug>Part1 out/part-1.mp4 --scale=1 --concurrency=2 --gl=angle \
-  --chrome-mode=chrome-for-testing --browser-executable=/usr/bin/google-chrome
+# 6. Commit, push to main, and render EVERYTHING on GitHub Actions
+#    workflow_dispatch: .github/workflows/render-darktoon.yml (24 parallel parts -> concat -> mix -> qa_sheet -> MP4 artifact)
+gh workflow run render-darktoon.yml --ref main \
+  -f project=production/darktoons -f film=<Slug> -f title=<Title> \
+  -f total_frames=<N> -f parts=24 -f voice=public/narration/<slug>.mp3 -f audio_script=audio/audio_<slug>.py
 ```
 
-Local renders need Node 20+, FFmpeg and Chrome (`--scale` must give whole-pixel sizes: 0.3334 / 0.5 / 1).
+All rendering (stills, QA sheets, thumbnails, and final MP4s) runs exclusively on GitHub Actions — do not run `remotion render`, `remotion still`, or `remotion bundle` locally.
 Upstream engine notes: `darktoons/UPSTREAM-SKILL.md` (trey-dark-toons, the 16:9 history-explainer parent skill).
