@@ -1,0 +1,16 @@
+{
+  "season": 2,
+  "picked": ["airbnb-cereal-boxes-2008"],
+  "stories": [
+    { "id": 11, "slug": "airbnb-cereal-boxes-2008", "title": "Founders Who Sold Cereal To Pay Rent", "pillar": "Origin" },
+    { "id": 12, "slug": "instagram-burbn-pivot", "title": "The Failed Whiskey App Worth A Billion", "pillar": "Pivot" },
+    { "id": 13, "slug": "fedex-las-vegas-blackjack", "title": "The Founder Who Gambled Payroll At Blackjack", "pillar": "Grit" },
+    { "id": 14, "slug": "yahoo-rejected-google-1m", "title": "How Yahoo Turned Down Google For $1 Million", "pillar": "Mistake" },
+    { "id": 15, "slug": "nike-waffle-iron-1971", "title": "How A Waffle Iron Built Nike", "pillar": "Origin" },
+    { "id": 16, "slug": "twitch-justin-tv-pivot", "title": "The Side Feature Amazon Bought For $970M", "pillar": "Pivot" },
+    { "id": 17, "slug": "red-bull-empty-cans-trash", "title": "How Empty Cans In Trash Built Red Bull", "pillar": "Brand Building" },
+    { "id": 18, "slug": "lego-almost-bankrupt-2003", "title": "How One Brick Saved Lego From Bankruptcy", "pillar": "Pivot" },
+    { "id": 19, "slug": "ebay-broken-laser-pointer", "title": "The Broken Laser Pointer That Built eBay", "pillar": "Origin" },
+    { "id": 20, "slug": "spotify-piracy-bet", "title": "How A Startup Beat Free Music With Speed", "pillar": "Success" }
+  ]
+}

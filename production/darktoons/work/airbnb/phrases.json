@@ -1,0 +1,144 @@
+{
+ "duration": 43.416,
+ "frames30": 1302,
+ "source": "silence-align (cost 2.88)",
+ "segments": [
+  [
+   0.0,
+   3.23556
+  ],
+  [
+   3.4056,
+   4.31725
+  ],
+  [
+   4.47458,
+   5.6045
+  ],
+  [
+   5.75483,
+   6.48646
+  ],
+  [
+   6.68365,
+   10.7541
+  ],
+  [
+   10.9084,
+   19.0831
+  ],
+  [
+   19.2615,
+   19.9575
+  ],
+  [
+   20.1367,
+   20.9736
+  ],
+  [
+   21.1297,
+   22.1893
+  ],
+  [
+   22.3573,
+   30.7776
+  ],
+  [
+   30.9601,
+   31.6739
+  ],
+  [
+   31.8275,
+   33.4696
+  ],
+  [
+   33.655,
+   35.751
+  ],
+  [
+   35.92,
+   39.2221
+  ],
+  [
+   39.3772,
+   43.2141
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Airbnb survived bankruptcy by selling forty-dollar boxes of cereal.",
+   "s": 0.0,
+   "e": 3.236
+  },
+  {
+   "text": "It was 2008.",
+   "s": 3.406,
+   "e": 4.317
+  },
+  {
+   "text": "Three broke founders \u2014 Brian Chesky,",
+   "s": 4.475,
+   "e": 5.604
+  },
+  {
+   "text": "Joe Gebbia,",
+   "s": 5.755,
+   "e": 6.486
+  },
+  {
+   "text": "and Nathan Blecharczyk \u2014 had binders full of maxed-out credit cards.",
+   "s": 6.684,
+   "e": 10.754
+  },
+  {
+   "text": "Nobody wanted to sleep on a stranger's air mattress. So they pulled off the craziest hustle during the 2008 election. They bought cheap cereal. Hand-glued custom collector boxes.",
+   "s": 10.908,
+   "e": 19.083
+  },
+  {
+   "text": "Obama O's.",
+   "s": 19.262,
+   "e": 19.957
+  },
+  {
+   "text": "And Cap'n McCain's.",
+   "s": 20.137,
+   "e": 20.974
+  },
+  {
+   "text": "Forty dollars a box.",
+   "s": 21.13,
+   "e": 22.189
+  },
+  {
+   "text": "The stunt exploded. Roughly thirty thousand dollars rolled in \u2014 keeping Airbnb alive. Then came the Y Combinator interview. Paul Graham hated the air-mattress idea.",
+   "s": 22.357,
+   "e": 30.778
+  },
+  {
+   "text": "Wait for the turn.",
+   "s": 30.96,
+   "e": 31.674
+  },
+  {
+   "text": "They handed him a box of Obama O's.",
+   "s": 31.828,
+   "e": 33.47
+  },
+  {
+   "text": "He invested twenty thousand dollars for six percent.",
+   "s": 33.655,
+   "e": 35.751
+  },
+  {
+   "text": "Because founders who can sell forty-dollar cereal simply refuse to die.",
+   "s": 35.92,
+   "e": 39.222
+  },
+  {
+   "text": "Which is how Airbnb survived bankruptcy by selling forty-dollar boxes of cereal.",
+   "s": 39.377,
+   "e": 43.214
+  }
+ ]
+}

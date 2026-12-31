@@ -29,6 +29,8 @@ import { KD_FRAMES, KD_PART, KodakFilm } from "./startup/kodak/KodakFilm";
 import { KodakThumb } from "./startup/kodak/KodakThumb";
 import { MC_FRAMES, MC_PART, McDonaldsFilm } from "./startup/mcdonalds/McDonaldsFilm";
 import { McDonaldsThumb } from "./startup/mcdonalds/McDonaldsThumb";
+import { AB_FRAMES, AB_PART, AirbnbFilm } from "./startup/airbnb/AirbnbFilm";
+import { AirbnbThumb } from "./startup/airbnb/AirbnbThumb";
 
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
@@ -82,6 +84,13 @@ export const Root: React.FC = () => (
     <Composition id="KodakThumb" component={KodakThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="McDonaldsFilm" component={McDonaldsFilm} durationInFrames={MC_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
     <Composition id="McDonaldsThumb" component={McDonaldsThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="AirbnbFilm" component={AirbnbFilm} durationInFrames={AB_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
+    <Composition id="AirbnbThumb" component={AirbnbThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    {Array.from({ length: 24 }, (_, i) => {
+      const from = i * AB_PART;
+      const count = Math.min(AB_PART, AB_FRAMES - from);
+      return <Composition key={`ab-${i}`} id={`AirbnbPart${i + 1}`} component={AirbnbFilm} durationInFrames={count} fps={30} width={1080} height={1920} defaultProps={{ from, audio: false }} />;
+    })}
     {Array.from({ length: 24 }, (_, i) => {
       const from = i * MC_PART;
       const count = Math.min(MC_PART, MC_FRAMES - from);
