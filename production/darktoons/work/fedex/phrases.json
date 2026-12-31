@@ -1,0 +1,153 @@
+{
+ "duration": 43.702857,
+ "frames30": 1311,
+ "source": "silence-align (cost 3.11)",
+ "segments": [
+  [
+   0.0,
+   3.32093
+  ],
+  [
+   3.60016,
+   4.89578
+  ],
+  [
+   5.03821,
+   9.31125
+  ],
+  [
+   9.53875,
+   10.9491
+  ],
+  [
+   11.1248,
+   11.7297
+  ],
+  [
+   12.0922,
+   12.7151
+  ],
+  [
+   12.9623,
+   16.4558
+  ],
+  [
+   16.6615,
+   20.3237
+  ],
+  [
+   20.5099,
+   23.458
+  ],
+  [
+   23.7746,
+   25.546
+  ],
+  [
+   25.7199,
+   27.8632
+  ],
+  [
+   28.2694,
+   32.9003
+  ],
+  [
+   33.2167,
+   34.1843
+  ],
+  [
+   34.5138,
+   37.2173
+  ],
+  [
+   37.5334,
+   40.8004
+  ],
+  [
+   40.9275,
+   43.702857
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "FedEx had five thousand dollars left \u2014 so the founder flew to Vegas.",
+   "s": 0.0,
+   "e": 3.321
+  },
+  {
+   "text": "Summer 1973.",
+   "s": 3.6,
+   "e": 4.896
+  },
+  {
+   "text": "Federal Express was burning a million dollars a month. Monday's jet fuel bill landed.",
+   "s": 5.038,
+   "e": 9.311
+  },
+  {
+   "text": "Twenty-four thousand dollars.",
+   "s": 9.539,
+   "e": 10.949
+  },
+  {
+   "text": "Upfront.",
+   "s": 11.125,
+   "e": 11.73
+  },
+  {
+   "text": "Cash in the bank?",
+   "s": 12.092,
+   "e": 12.715
+  },
+  {
+   "text": "Five grand. Founder Fred Smith begged General Dynamics for a loan.",
+   "s": 12.962,
+   "e": 16.456
+  },
+  {
+   "text": "Rejected. So instead of flying home to Memphis, he detoured to Las Vegas.",
+   "s": 16.662,
+   "e": 20.324
+  },
+  {
+   "text": "Sat down at a blackjack table with the company's last five thousand.",
+   "s": 20.51,
+   "e": 23.458
+  },
+  {
+   "text": "He turned it into thirty-two thousand.",
+   "s": 23.775,
+   "e": 25.546
+  },
+  {
+   "text": "A twenty-seven thousand dollar win.",
+   "s": 25.72,
+   "e": 27.863
+  },
+  {
+   "text": "Wait \u2014 here's the real twist. That blackjack wire only kept the planes flying one more week.",
+   "s": 28.269,
+   "e": 32.9
+  },
+  {
+   "text": "One week.",
+   "s": 33.217,
+   "e": 34.184
+  },
+  {
+   "text": "Just enough time to raise eleven million dollars from investors.",
+   "s": 34.514,
+   "e": 37.217
+  },
+  {
+   "text": "Vegas didn't save FedEx. It bought seven days to survive.",
+   "s": 37.533,
+   "e": 40.8
+  },
+  {
+   "text": "Which is why FedEx once bet its last five grand at blackjack.",
+   "s": 40.928,
+   "e": 43.703
+  }
+ ]
+}

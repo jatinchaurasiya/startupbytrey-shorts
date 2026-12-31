@@ -1,6 +1,6 @@
 {
   "season": 2,
-  "picked": ["airbnb-cereal-boxes-2008", "instagram-burbn-pivot"],
+  "picked": ["airbnb-cereal-boxes-2008", "instagram-burbn-pivot", "fedex-las-vegas-blackjack"],
   "stories": [
     { "id": 11, "slug": "airbnb-cereal-boxes-2008", "title": "Founders Who Sold Cereal To Pay Rent", "pillar": "Origin" },
     { "id": 12, "slug": "instagram-burbn-pivot", "title": "The Failed Whiskey App Worth A Billion", "pillar": "Pivot" },
