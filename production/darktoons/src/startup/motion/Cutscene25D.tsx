@@ -39,6 +39,8 @@ export type Cut25DCounter = {
   toNum: number;
   prefix?: string;
   suffix?: string;
+  /** Disable comma formatting (for years like 2012). */
+  plainNumber?: boolean;
   sub: string;
   accent: string;
   toasts?: string[];
@@ -271,7 +273,8 @@ export const Cutscene25D: React.FC<{ spec: Cutscene25DSpec; f: number; a: number
   if (spec.kind === "counterExplosion") {
     const countU = 1 - Math.pow(1 - clamp(age / Math.max(14, span * 0.65), 0, 1), 2.4);
     const val = Math.round(lerp(spec.fromNum, spec.toNum, countU));
-    const display = `${spec.prefix ?? ""}${val.toLocaleString("en-US")}${spec.suffix ?? ""}`;
+    const numStr = spec.plainNumber ? String(val) : val.toLocaleString("en-US");
+    const display = `${spec.prefix ?? ""}${numStr}${spec.suffix ?? ""}`;
     const ringScale = lerp(0.5, 2.3, raw);
     const ringOp = (1 - raw) * 0.45;
     const toasts = spec.toasts ?? ["+1,420 signups", "+8,900 waitlist", "TRENDING #1"];
@@ -444,7 +447,8 @@ export const Cutscene25D: React.FC<{ spec: Cutscene25DSpec; f: number; a: number
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "center",
+            justifyContent: "flex-start",
+            paddingTop: 150,
             transform: `translateX(${lerp(100, 0, slide)}%)`,
           }}
         >

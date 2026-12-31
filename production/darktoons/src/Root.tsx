@@ -25,6 +25,8 @@ import { WA_FRAMES, WA_PART, WhatsAppFilm } from "./startup/whatsapp/WhatsAppFil
 import { WhatsAppThumb } from "./startup/whatsapp/WhatsAppThumb";
 import { DB_FRAMES, DB_PART, DropboxFilm } from "./startup/dropbox/DropboxFilm";
 import { DropboxThumb } from "./startup/dropbox/DropboxThumb";
+import { KD_FRAMES, KD_PART, KodakFilm } from "./startup/kodak/KodakFilm";
+import { KodakThumb } from "./startup/kodak/KodakThumb";
 
 // DemoHero: a low hero framing with foreground props. Demo: one still. Demo-<mood>: the same frame in each act light. DemoWide: the whole set.
 // DemoCast: the three example characters in a row (a landscape family sheet).
@@ -74,6 +76,13 @@ export const Root: React.FC = () => (
     <Composition id="WhatsAppThumb" component={WhatsAppThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
     <Composition id="DropboxFilm" component={DropboxFilm} durationInFrames={DB_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
     <Composition id="DropboxThumb" component={DropboxThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    <Composition id="KodakFilm" component={KodakFilm} durationInFrames={KD_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ from: 0, audio: true }} />
+    <Composition id="KodakThumb" component={KodakThumb} durationInFrames={1} fps={30} width={1080} height={1920} />
+    {Array.from({ length: 24 }, (_, i) => {
+      const from = i * KD_PART;
+      const count = Math.min(KD_PART, KD_FRAMES - from);
+      return <Composition key={`kd-${i}`} id={`KodakPart${i + 1}`} component={KodakFilm} durationInFrames={count} fps={30} width={1080} height={1920} defaultProps={{ from, audio: false }} />;
+    })}
     {Array.from({ length: 24 }, (_, i) => {
       const from = i * DB_PART;
       const count = Math.min(DB_PART, DB_FRAMES - from);

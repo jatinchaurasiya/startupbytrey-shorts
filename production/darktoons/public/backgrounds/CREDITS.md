@@ -79,3 +79,9 @@ Real photos via Wikimedia Commons. Keep this file with published videos.
   Author: Tirza van Dijk tirzavandijk · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:Laptop_coding_programs_(Unsplash).jpg
 - **macro-code.jpg** — Marc Mueller 2017
   Author: Marc Mueller seven11nash · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg
+- **kodak-proto.jpg** — Sketch of Steve Sasson's 1975 Eastman Kodak prototype digital camera
+  Author: Bertrand Labévue · Licence: CC BY-SA 4.0 · Source: https://commons.wikimedia.org/wiki/File:Kodak_Sasson_BL.jpg
+- **kodak-tower.jpg** — Kodak Tower in Rochester, New York
+  Author: Luxhunter68 · Licence: CC BY-SA 3.0 · Source: https://commons.wikimedia.org/wiki/File:Kodak_Tower_Rochester_NY.jpg
+- **kodak-film.jpg** — Kodak UltraMax 35mm ISO 400 36 exposures film roll
+  Author: Veera.sj · Licence: CC0 · Source: https://commons.wikimedia.org/wiki/File:Kodak_UltraMax_35mm_ISO_400_36_exposures.jpg

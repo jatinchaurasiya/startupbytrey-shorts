@@ -285,6 +285,8 @@ export type LiveScreenProps = {
   toNum?: number;
   unitPrefix?: string;
   unitSuffix?: string;
+  /** Optional custom lines for mode="coding_live" (overrides default demo lines). */
+  lines?: string[];
 };
 
 /**
@@ -306,6 +308,7 @@ export const LiveCanvasScreen: React.FC<LiveScreenProps> = ({
   toNum = 75000,
   unitPrefix = "",
   unitSuffix = "",
+  lines: customLines,
 }) => {
   const { canvas, tex } = useMemo(() => {
     const cv = document.createElement("canvas");
@@ -342,7 +345,7 @@ export const LiveCanvasScreen: React.FC<LiveScreenProps> = ({
       g.font = "700 18px monospace";
       g.textAlign = "left";
       g.fillText(title || "sync_daemon.py — LIVE BUILD", 96, 25);
-      const lines = [
+      const lines = customLines ?? [
         "watch('/Users/drew/Dropbox')",
         "on_change(file) => diff_chunks(file)",
         "upload_delta(hash, tls=True)",

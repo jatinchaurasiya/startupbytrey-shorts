@@ -1,0 +1,135 @@
+{
+ "duration": 44.016,
+ "frames30": 1320,
+ "source": "silence-align (cost 3.08)",
+ "segments": [
+  [
+   0.0,
+   3.92529
+  ],
+  [
+   4.10517,
+   8.18
+  ],
+  [
+   8.34775,
+   9.13052
+  ],
+  [
+   9.30194,
+   11.0425
+  ],
+  [
+   11.2027,
+   14.9752
+  ],
+  [
+   15.1386,
+   21.139
+  ],
+  [
+   21.2855,
+   23.3409
+  ],
+  [
+   23.5079,
+   24.3476
+  ],
+  [
+   24.5142,
+   27.8162
+  ],
+  [
+   27.9999,
+   31.7274
+  ],
+  [
+   31.8976,
+   32.6252
+  ],
+  [
+   32.767,
+   35.7944
+  ],
+  [
+   35.9538,
+   39.4397
+  ],
+  [
+   39.6049,
+   43.8077
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Kodak invented the digital camera in 1975 \u2014 and still went bankrupt.",
+   "s": 0.0,
+   "e": 3.925
+  },
+  {
+   "text": "Twenty-four-year-old engineer Steve Sasson built it from spare lab parts. A movie lens.",
+   "s": 4.105,
+   "e": 8.18
+  },
+  {
+   "text": "A tiny sensor.",
+   "s": 8.348,
+   "e": 9.131
+  },
+  {
+   "text": "A cassette tape. Eight pounds heavy.",
+   "s": 9.302,
+   "e": 11.043
+  },
+  {
+   "text": "Point-zero-one megapixels. Twenty-three seconds to save one blurry photo.",
+   "s": 11.203,
+   "e": 14.975
+  },
+  {
+   "text": "Kodak patented it in 1978. Then froze. Film was their cash machine, with profit margins near seventy percent.",
+   "s": 15.139,
+   "e": 21.139
+  },
+  {
+   "text": "A camera with no film didn't look like the future.",
+   "s": 21.285,
+   "e": 23.341
+  },
+  {
+   "text": "It looked like a threat.",
+   "s": 23.508,
+   "e": 24.348
+  },
+  {
+   "text": "Executives reportedly told Sasson: \"That's cute \u2014 don't tell anyone.\"",
+   "s": 24.514,
+   "e": 27.816
+  },
+  {
+   "text": "Even when Kodak later sold digital cameras, it never ditched film fast enough.",
+   "s": 28.0,
+   "e": 31.727
+  },
+  {
+   "text": "Wait for the year.",
+   "s": 31.898,
+   "e": 32.625
+  },
+  {
+   "text": "January 2012. Eastman Kodak filed for bankruptcy.",
+   "s": 32.767,
+   "e": 35.794
+  },
+  {
+   "text": "Kodak didn't miss the future. It invented it \u2014 then protected the past.",
+   "s": 35.954,
+   "e": 39.44
+  },
+  {
+   "text": "Which is how Kodak invented the digital camera in 1975 \u2014 and still went bankrupt.",
+   "s": 39.605,
+   "e": 43.808
+  }
+ ]
+}
